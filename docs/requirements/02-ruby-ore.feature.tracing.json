@@ -1,0 +1,219 @@
+{
+  "feature_id": "02",
+  "feature_file": "02-ruby-ore.feature.md",
+  "generator": "haiku-sub-agent via /peak-workflow:capture-requirements",
+  "requirements": [
+    {
+      "id": "TOR-02-sRS82pk",
+      "rationale": "The vision says 'deep underground'. Height 16 makes that measurable: it is the same ceiling as diamond ore. The owner approved it at the grouping review.",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Rubies are meant to be a late prize, so the ore should sit deep and stay out of the easy upper layers (G1)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S1",
+            "step": 1,
+            "paraphrase": "The player heads into fresh terrain and digs down to the deep layers where the ore is found."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-02-JWzTeum",
+      "rationale": "The vision says 'rarer than diamond'. About half as common is the approved target; the quarter to three-quarters range allows for random variation and for later balancing.",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Ruby should be scarcer than diamond so that each find feels special (G1)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S1",
+            "step": 2,
+            "paraphrase": "When a player spots ore while digging, ruby should turn up less often than diamond does."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-02-AkRqHKL",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "Ruby ore has two forms, one per surrounding rock type, and both need to exist."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S1",
+            "step": 2,
+            "paraphrase": "The player may find ore in ordinary stone or in deepslate, and each form must be recognizable."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-02-KfFaNDK",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§9 — Design Direction",
+            "paraphrase": "Ruby's color is chosen to stay distinct from redstone so the two are never confused."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S1",
+            "step": 2,
+            "paraphrase": "The player must tell the pinkish-red ruby ore apart from redstone ore at a glance while exploring."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-02-9cH14cw",
+      "rationale": "The vision says 'some experience'. Matching diamond ore (3 to 7 points) makes it measurable. The owner approved it at the grouping review.",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "Mining the ore with a diamond pickaxe or better yields one Ruby and some experience."
+          },
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Requiring diamond-level tools keeps ruby a late-game prize (G1)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S1",
+            "step": 3,
+            "paraphrase": "A player mines the ore with a diamond pickaxe and collects the Ruby and experience."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-02-nxxCcaK",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Ore that gives nothing to lesser tools turns ruby into a gate that rewards upgrading (G1)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S1",
+            "step": 8,
+            "paraphrase": "A friend mining with an iron pickaxe gets nothing back, so the ore stays a reason to upgrade."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-02-pjsofQF",
+      "rationale": "The vision says Fortune 'can give more'. The diamond ore rate is the approved measure; the 10% tolerance allows for random variation.",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "Fortune can increase the number of rubies from the ore, as it does for diamond."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S1",
+            "step": 5,
+            "paraphrase": "A player mining with a Fortune pickaxe can receive more than one Ruby from the ore."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-02-gEglwHz",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "Silk Touch returns the ore block itself rather than the gem."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S1",
+            "step": 6,
+            "paraphrase": "A player mining with Silk Touch gets the ore block back, which can then be kept or smelted."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-02-P03NUzM",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "The ore block can be smelted into a Ruby, so Silk Touch players are not left without a gem."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S1",
+            "step": 7,
+            "paraphrase": "A player smelts the ore block in a furnace and receives a Ruby."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-02-UD3tbmb",
+      "rationale": "The exact names are fixed by the vision, section 9 (Design Direction).",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Ruby items and blocks should feel like part of the base game, starting with their own names and textures (G4)."
+          },
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "Every item and block carries an English name, which this scenario checks for the ruby items and ore."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S1",
+            "step": 2,
+            "paraphrase": "A player who spots ruby ore underground needs to recognize it as its own block, by name and by look."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-02-VQFBZzT",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Ruby items should appear beside similar items in the creative menu, which keeps them easy to find (G4)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S5",
+            "step": 4,
+            "paraphrase": "A friend opening a creative world finds the ruby items and ore among the familiar blocks and items."
+          }
+        ]
+      }
+    }
+  ],
+  "coverage_gaps": []
+}

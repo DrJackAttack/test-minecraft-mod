@@ -1,0 +1,243 @@
+{
+  "feature_id": "03",
+  "feature_file": "03-ruby-gear.feature.md",
+  "generator": "haiku-sub-agent via /peak-workflow:capture-requirements",
+  "requirements": [
+    {
+      "id": "TOR-03-kyOgeB7",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "Ruby gear is crafted directly from rubies and sticks in the usual item shapes, with no trip to the Nether."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S2",
+            "step": 1,
+            "paraphrase": "The player opens a crafting table and places rubies and sticks in the shape for the chosen item."
+          },
+          {
+            "scenario": "S2",
+            "step": 2,
+            "paraphrase": "The player crafts a Ruby Sword from two rubies and one stick."
+          },
+          {
+            "scenario": "S2",
+            "step": 3,
+            "paraphrase": "The player crafts a Ruby Pickaxe and a Ruby Axe from three rubies and two sticks each."
+          },
+          {
+            "scenario": "S2",
+            "step": 4,
+            "paraphrase": "The player crafts a Ruby Shovel and a Ruby Hoe from their smaller ingredient counts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-03-Z7XcPOR",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "The recipes appear in the recipe book so no manual is needed to learn them (G4)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S1",
+            "step": 4,
+            "paraphrase": "The ruby recipes unlock in the recipe book as soon as the player picks up a Ruby."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-03-fXbGxwE",
+      "rationale": "The vision promises equal damage. Equal attack speed was added so that the two materials are truly level in a fight. The owner approved it at the grouping review.",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Ruby must stand level with netherite in combat damage and mining speed so it is a real alternative (G2)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S3",
+            "step": 1,
+            "paraphrase": "A player comparing a Ruby Sword and a netherite sword sees the same attack damage."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-03-JwNxaWV",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Players should be able to read a ruby item's stats in the inventory without a guide (G4)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S2",
+            "step": 5,
+            "paraphrase": "The player points at each ruby item in the inventory and reads its attack damage."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-03-EHaFvyt",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Mining speed must match netherite so ruby tools do not feel slower in play (G2)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S2",
+            "step": 6,
+            "paraphrase": "Mining stone with the Ruby Pickaxe takes as long as it does with a netherite pickaxe."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-03-Fh98EXE",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "The ruby pickaxe can collect everything a netherite pickaxe can, including obsidian."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S2",
+            "step": 7,
+            "paraphrase": "Mining obsidian with the Ruby Pickaxe drops the obsidian, as it does for netherite."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-03-3CnRvjW",
+      "rationale": "The vision says 'better than netherite'. Gold, the best vanilla material for enchanting, is the approved measure; the 5% tolerance allows for random variation.",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Ruby should take enchantments better than netherite, giving the player a real reason to pick it (G3)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S3",
+            "step": 2,
+            "paraphrase": "Over repeated enchanting, ruby items tend to get stronger enchantments than netherite items."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-03-qNymktZ",
+      "rationale": "The vision says 'about the same as diamond'. The same number of uses makes it measurable. The owner approved it at the grouping review.",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Ruby wears out at the diamond rate while netherite lasts longer, which is the cost that balances its strengths (G3)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S3",
+            "step": 3,
+            "paraphrase": "A worn ruby sword breaks after about as many uses as a diamond one, sooner than netherite."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-03-F6TacfK",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "Worn ruby gear can be repaired on an anvil using rubies."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S3",
+            "step": 4,
+            "paraphrase": "Repairing a worn enchanted ruby sword on an anvil keeps its enchantments."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-03-KCokYKS",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Unlike netherite, ruby does not survive lava, which makes the choice between them a real trade-off (G3)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S3",
+            "step": 5,
+            "paraphrase": "A ruby sword dropped in lava burns up, where a netherite sword would have survived."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-03-9PbcFtd",
+      "rationale": "The exact names are fixed by the vision, section 9 (Design Direction).",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Each ruby gear item needs its own English name and texture so it feels native to the game (G4)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S2",
+            "step": 5,
+            "paraphrase": "The player sees each ruby tool's own name and texture in the inventory and in hand."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-03-c4PYYXY",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Each ruby gear item sits in the creative tab of its diamond counterpart, matching how the base game is organized (G4)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S5",
+            "step": 4,
+            "paraphrase": "In the creative menu, the friend finds each ruby item beside similar items."
+          }
+        ]
+      }
+    }
+  ],
+  "coverage_gaps": []
+}
