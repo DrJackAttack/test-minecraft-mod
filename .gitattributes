@@ -1,0 +1,4 @@
+# Same line endings on every machine (Git for Windows checks text out as CRLF by default).
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
