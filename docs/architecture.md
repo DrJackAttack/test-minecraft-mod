@@ -33,20 +33,43 @@ the server.
 
 No database. Minecraft saves the mod's items and blocks in the world itself.
 
-The mod has no recipes, loot tables, or ore generation data yet. They go in
-`src/main/resources/data/rubygear/`.
+The mod's game data is in `src/main/resources/data/`. Minecraft 26.4 folder names differ from older
+guides (for example `worldgen/feature`, not `configured_feature`); copy from the 26.4 game files.
+
+| Folder | Holds |
+|---|---|
+| `data/rubygear/loot_table/blocks/` | What each ore drops: itself with Silk Touch, otherwise one Ruby with Fortune's `ore_drops` bonus (copied from diamond ore) |
+| `data/rubygear/recipe/` | Smelting and blasting each ore into a Ruby |
+| `data/rubygear/worldgen/feature/ore_ruby.json` | One ore vein: size 8, the stone version in stone and the deepslate version in deepslate (diamond's targets) |
+| `data/rubygear/worldgen/placed_feature/ore_ruby.json` | 6 veins per chunk, starting at heights −144 to 13 (trapezoid). A vein reaches at most 1 block above its start, so no ruby ore is at height 16 or above |
+| `data/minecraft/tags/block/` | `mineable/pickaxe` and `needs_diamond_tool`: without a diamond pickaxe or better, the ore breaks and drops nothing |
+
+The game files are in `~/.gradle/caches/fabric-loom/26.4/minecraft-client.jar`; `./gradlew genSources`
+makes readable Minecraft code.
 
 ---
 
 ## 4. API Design
 
-No items or blocks are registered yet. Their ids come from `RubyGear.id(path)`, which gives
-`rubygear:<path>`.
+Ids come from `RubyGear.id(path)`, which gives `rubygear:<path>`. They are permanent once a world uses
+them: changing one loses that block or item from every world.
+
+| Id | What it is | Registered in |
+|---|---|---|
+| `rubygear:ruby` | The Ruby | `registry/RubyItems` |
+| `rubygear:ruby_ore` | Ruby Ore, a block and its item | `registry/RubyBlocks`, `registry/RubyItems` |
+| `rubygear:deepslate_ruby_ore` | Deepslate Ruby Ore, a block and its item | `registry/RubyBlocks`, `registry/RubyItems` |
+| `rubygear:ore_ruby` | The placed ore feature added to every Overworld biome | `registry/RubyWorldGen` |
 
 | Fabric API feature | Used for |
 |---|---|
 | Login networking (`ServerLoginNetworking`, `ClientLoginNetworking`) | The missing-mod check, on the channel `rubygear:presence` |
-| Server and client game tests | The tests in `src/gametest` |
+| Creative tabs (`CreativeModeTabEvents.MODIFY_OUTPUT_ALL`) | Each ruby item goes right after its diamond counterpart, in every tab that holds that |
+| Biome modifications (`BiomeModifications.addFeature`) | Ruby ore in every Overworld biome, in the underground ores step |
+| Server and client game tests, `FakePlayer` | The tests in `src/gametest`; `FakePlayer` mines through the server's own player path |
+
+Ore textures are an overlay of the mod's own gems drawn over the game's own `stone` and `deepslate`
+textures (two model elements); 26.4 renders the see-through overlay without any render-layer code.
 
 ---
 
@@ -57,7 +80,7 @@ No items or blocks are registered yet. Their ids come from `RubyGear.id(path)`, 
 | Folder | Holds | Loaded by |
 |---|---|---|
 | `src/main/java` | Shared code | The game and the server |
-| `src/main/resources` | `fabric.mod.json`, and later textures, recipes, and English text | The game and the server |
+| `src/main/resources` | `fabric.mod.json`, game data (`data/`), and textures, models, and English text (`assets/`) | The game and the server |
 | `src/client/java` | Code that uses client-only classes | The game only |
 | `src/gametest` | The game tests, a separate mod with the id `rubygear-test` | Test runs only; never in the released `.jar` |
 
