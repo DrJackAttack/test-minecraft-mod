@@ -174,11 +174,13 @@ Run every applicable check before marking an epic Implemented or Complete:
   `hotfix/<slug>`.
 - **Merges:** use `--no-ff` to preserve history.
 - **Pushes:** Claude asks before every push to a remote.
-- **If published:** `develop` is the default branch on the hosting service, and `main` and `develop`
-  both require a pull request with one approval and all review threads resolved, with no force-push or
-  deletion. Administrators may bypass. Once CI exists, its check becomes a required status check.
+- **Once CI exists:** add its check as a required status check on `main` and `develop`.
 - **Never commit:** `.env` and `.env.*` (except `.env.example`), credential and key files, and build or
   game output (`.gradle/`, `build/`, `run/`).
+
+**Remote:** https://github.com/DrJackAttack/test-minecraft-mod (public) — default branch `develop`; `main` and
+`develop` protected (pull request with 1 approval (kept across new pushes), all review threads
+resolved, no force-push, no deletion; admins may bypass).
 
 ## CRITICAL: Verification Before Commit Rule
 
@@ -240,5 +242,6 @@ git add <files> && git commit -m "feat: ..."      # Commit after verification
    git push origin main && git push origin develop && git push origin vX.Y.Z
    ```
 
-**Note:** CI behavior for branch pushes and tags: `TBD — set by the walking-skeleton epic`. Until the
-project is published there is no remote: skip step 6 and the `git pull` in step 2.
+**Note:** CI behavior for branch pushes and tags: `TBD — set by the walking-skeleton epic`.
+Steps 2–6 push directly to protected `main` and `develop` through the administrator bypass. A
+maintainer without admin rights opens a pull request from `develop` to `main` instead.
