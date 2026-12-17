@@ -1,7 +1,7 @@
 # Epic x1PxazV: Walking skeleton
 
 **Phase:** 1 — Foundation
-**Status:** Not Started
+**Status:** Implemented — 2026-12-17
 **Dependencies:** —
 **Planned by:** DrJackAttack
 **Planned:** 2026-12-17
