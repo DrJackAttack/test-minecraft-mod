@@ -1,7 +1,7 @@
 # Epic VTPmirY: Ruby ore and rubies
 
 **Phase:** 2 — Rubies and ruby gear
-**Status:** Not Started
+**Status:** Complete — 2026-12-17
 **Dependencies:** Epic x1PxazV (walking skeleton)
 **Planned by:** DrJackAttack
 **Planned:** 2026-12-17

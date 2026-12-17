@@ -6,12 +6,17 @@
 	"environment": "*",
 	"entrypoints": {
 		"fabric-gametest": [
-			"io.github.drjackattack.rubygear.test.StartupServerGameTest"
+			"io.github.drjackattack.rubygear.test.StartupServerGameTest",
+			"io.github.drjackattack.rubygear.test.RubyOreServerGameTest"
 		],
 		"fabric-client-gametest": [
 			"io.github.drjackattack.rubygear.test.StartupClientGameTest",
 			"io.github.drjackattack.rubygear.test.InstalledServerClientGameTest",
-			"io.github.drjackattack.rubygear.test.MissingModClientGameTest"
+			"io.github.drjackattack.rubygear.test.MissingModClientGameTest",
+			"io.github.drjackattack.rubygear.test.RubyNamesAndLooksClientGameTest",
+			"io.github.drjackattack.rubygear.test.RubyCreativeMenuClientGameTest",
+			"io.github.drjackattack.rubygear.test.RubyOreLooksClientGameTest",
+			"io.github.drjackattack.rubygear.test.RubyOreGenerationClientGameTest"
 		]
 	}
 }

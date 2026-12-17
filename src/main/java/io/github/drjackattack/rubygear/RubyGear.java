@@ -7,6 +7,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import io.github.drjackattack.rubygear.network.ModPresenceCheck;
+import io.github.drjackattack.rubygear.registry.RubyBlocks;
+import io.github.drjackattack.rubygear.registry.RubyItems;
+import io.github.drjackattack.rubygear.registry.RubyWorldGen;
 
 /** Starts the mod on both the game client and the server. */
 public class RubyGear implements ModInitializer {
@@ -20,6 +23,9 @@ public class RubyGear implements ModInitializer {
 		LOGGER.info("{} v{} starting", MOD_NAME, version());
 
 		ModPresenceCheck.register();
+		RubyBlocks.register();
+		RubyItems.register();
+		RubyWorldGen.register();
 	}
 
 	/** The version of the running mod, as Fabric Loader reports it. */
