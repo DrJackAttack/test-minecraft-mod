@@ -33,4 +33,4 @@ checked again later. The judgment below is made in the running game.
 
 | Date | Observer | Result (PASS / FAIL) | Notes |
 |------|----------|----------------------|-------|
-|      |          |                      |       |
+| 2026-12-17 | DrJackAttack | PASS | Wrapup of epic VTPmirY, in `./gradlew runClient`: easy to tell apart |
