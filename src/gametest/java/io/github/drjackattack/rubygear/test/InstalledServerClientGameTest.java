@@ -23,7 +23,7 @@ public class InstalledServerClientGameTest implements FabricClientGameTest {
 
 		new InstalledMods(FabricLoader.getInstance().getGameDir()).holdOnlyFabricApiAndRubyGear();
 
-		try (InstalledServer server = InstalledServer.start()) {
+		try (InstalledServer server = InstalledServer.start(context)) {
 			server.mods().holdOnlyFabricApiAndRubyGear();
 
 			// TOR-01-lET7fvV: the installed server lists the version of its own .jar.
@@ -36,7 +36,7 @@ public class InstalledServerClientGameTest implements FabricClientGameTest {
 						"The server turned the player away. See its logs/latest.log");
 				return client.level != null && client.player != null && client.gui.screen() == null;
 			}, JOIN_TIMEOUT_TICKS);
-			server.waitForLog(text -> text.contains(" joined the game"), 30, "report the player joining");
+			server.waitForLog(context, text -> text.contains(" joined the game"), 30, "report the player joining");
 			context.takeScreenshot("joined-server");
 
 			context.runOnClient(client -> {

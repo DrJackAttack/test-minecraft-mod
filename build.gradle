@@ -178,6 +178,8 @@ def runMissingModClientGameTest = tasks.register('runMissingModClientGameTest', 
 
 tasks.withType(ClientProductionRunTask).configureEach {
 	group = 'verification'
+	// A game test is never up to date: unchanged files do not prove that the game still plays.
+	outputs.upToDateWhen { false }
 	mods.setFrom(gametestJar, configurations.clientGameTestApi)
 	jvmArgs.add '-Dfabric.client.gametest'
 }

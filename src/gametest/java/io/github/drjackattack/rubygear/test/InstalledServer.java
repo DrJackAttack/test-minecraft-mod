@@ -24,7 +24,7 @@ import net.minecraft.client.multiplayer.resolver.ServerAddress;
  * its mods folder. Only this computer can reach it.
  */
 final class InstalledServer implements AutoCloseable {
-	private static final int START_TIMEOUT_SECONDS = 240;
+	private static final int START_TIMEOUT_SECONDS = 90;
 
 	private final Path dir;
 	private final Process process;
@@ -36,8 +36,8 @@ final class InstalledServer implements AutoCloseable {
 		this.address = address;
 	}
 
-	/** Starts the server with a new world and waits until it has finished starting. */
-	static InstalledServer start() {
+	/** Starts the server with a new world and waits, with the game still running, until it has finished starting. */
+	static InstalledServer start(ClientGameTestContext context) {
 		Path dir = Path.of(System.getProperty("rubygear.test.serverDir"));
 
 		try {
@@ -67,7 +67,8 @@ final class InstalledServer implements AutoCloseable {
 			InstalledServer server = new InstalledServer(dir, process, "127.0.0.1:" + port);
 
 			try {
-				server.waitForLog(text -> text.contains("]: Done ("), START_TIMEOUT_SECONDS, "finish starting");
+				server.waitForLog(context, text -> text.contains("]: Done ("), START_TIMEOUT_SECONDS,
+						"finish starting");
 			} catch (RuntimeException | Error e) {
 				server.close();
 				throw e;
@@ -94,19 +95,15 @@ final class InstalledServer implements AutoCloseable {
 				false, null));
 	}
 
-	void waitForLog(Predicate<String> condition, int timeoutSeconds, String what) {
+	/** Waits for the server's log to show something. The game keeps running, so its window still responds. */
+	void waitForLog(ClientGameTestContext context, Predicate<String> condition, int timeoutSeconds, String what) {
 		long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(timeoutSeconds);
 
 		while (!condition.test(log().text())) {
 			StartupChecks.check(process.isAlive(), "The server stopped before it could " + what + ". See " + dir);
-			StartupChecks.check(System.nanoTime() < deadline, "The server did not " + what + ". See " + dir);
-
-			try {
-				Thread.sleep(200);
-			} catch (InterruptedException e) {
-				Thread.currentThread().interrupt();
-				throw new IllegalStateException(e);
-			}
+			StartupChecks.check(System.nanoTime() < deadline,
+					"The server did not " + what + " within " + timeoutSeconds + " seconds. See " + dir);
+			context.waitTicks(4);
 		}
 	}
 
