@@ -153,7 +153,8 @@ The whitelist controls who may join.
   texture only against the missing-texture pattern. Their own overlay is proven by the placed-block check,
   which uses the same model.
 - **Re-check of the login-order decision.** The walking-skeleton handoff asked that the missing-mod check
-  still run before Fabric's comparison once the mod registers blocks. The ruby ore epic's verification
-  does not record that re-check. Confirm it when the next epic adds registrations.
+  still run before Fabric's comparison once the mod registers blocks. With the ruby blocks and items
+  registered, `./gradlew runInstalledGameTests` (including the missing-mod test, TOR-01-AffKL3E) passed in
+  the ruby ore epic's implementation and again at its wrapup. Re-run it whenever an epic adds registrations.
 - **Parallel probe runs.** During parallel runs without Ruby Gear, one game stalled for about 4 minutes before
   joining, and one crashed natively while loading textures. Neither was traced to this mod's code.
