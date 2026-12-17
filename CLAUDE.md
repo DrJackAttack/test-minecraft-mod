@@ -26,15 +26,15 @@ anyone has a world that uses the mod: the items and blocks in that world would b
 
 ## Local Environment
 
-None of the commands below exist until the walking-skeleton epic creates the Gradle project.
-
 - **Prerequisite:** JDK 25. Eclipse Adoptium 25.0.1 is installed on the owner's Windows computer, but
-  the default `java` there is version 8, which cannot run this build. How the build is pointed at
-  JDK 25: `TBD — set by the walking-skeleton epic` (for example `JAVA_HOME`).
+  the default `java` there is version 8, which cannot run this build.
+  `gradle/gradle-daemon-jvm.properties` makes Gradle find and use JDK 25 by itself, so `JAVA_HOME` can
+  stay as it is.
 - **Start the game with the mod:** `./gradlew runClient`
 - **Start a development server with the mod:** `./gradlew runServer`
 - **Tests:** `./gradlew build` runs the server game tests; `./gradlew runClientGameTest` runs the
-  client game tests. Both need the game test setup the walking-skeleton epic adds.
+  client game tests; `./gradlew runInstalledGameTests` plays the built `.jar` in real `mods` folders,
+  with a server in a process of its own. Add `--max-workers=3` to run several games side by side.
 - In PowerShell, write `.\gradlew` in place of `./gradlew`.
 
 Verification runs against the real, running project with its real local data. Never mock the
@@ -69,7 +69,8 @@ is `Ruby Gear v0.1.0 starting`.
 **Logging convention:**
 - Levels: DEBUG / INFO / WARN / ERROR
 - Format: human-readable plain text, through SLF4J into Minecraft's own log (`logs/latest.log`)
-- Configured at: the mod's main entry-point class (path `TBD — set by the walking-skeleton epic`)
+- Configured at: the mod's main entry-point class
+  (`src/main/java/io/github/drjackattack/rubygear/RubyGear.java`)
 
 **Exit code convention:** N/A — not a CLI
 
@@ -141,8 +142,8 @@ Commands:
 Run every applicable check before marking an epic Implemented or Complete:
 
 - **Build:** `./gradlew build`
-- **Tests:** `./gradlew build` (src/gametest, server game tests); `./gradlew runClientGameTest` (src/gametest, client game tests)
-- **Lint / format:** `TBD — set by the walking-skeleton epic` (Fabric's template ships no style checker)
+- **Tests:** `./gradlew build` (src/gametest, server game tests); `./gradlew runClientGameTest` (src/gametest, client game tests); `./gradlew runInstalledGameTests` (src/gametest, the built `.jar` installed in a game and on a server)
+- **Lint / format:** `./gradlew lint` (Checkstyle; `./gradlew build` runs it too)
 - **In-game check:** `./gradlew runClient`, then find, craft, or use what the epic changed. For changes
   that affect multiplayer, also join a server started with `./gradlew runServer`.
 
@@ -189,7 +190,7 @@ resolved, no force-push, no deletion; admins may bypass).
 A successful build (compile) does NOT equal working code. The workflow MUST be:
 
 1. **Implement** — Make the code changes
-2. **Lint** — Run the lint command (`TBD — set by the walking-skeleton epic`)
+2. **Lint** — Run `./gradlew lint`
 3. **Build** — Run `./gradlew build`, which also runs the server game tests
 4. **Verify** — Run `./gradlew runClient` and confirm the change in the game
 5. **Commit** — ONLY after verification passed
@@ -242,6 +243,8 @@ git add <files> && git commit -m "feat: ..."      # Commit after verification
    git push origin main && git push origin develop && git push origin vX.Y.Z
    ```
 
-**Note:** CI behavior for branch pushes and tags: `TBD — set by the walking-skeleton epic`.
+**Note:** GitHub Actions (`.github/workflows/build.yml`) runs on pull requests, pushes to `main` and
+`develop`, and `v*` tags. It runs `./gradlew build` and `./gradlew runInstalledGameTests`, and keeps the
+`.jar`, logs, and screenshots as downloads. It publishes no release.
 Steps 2–6 push directly to protected `main` and `develop` through the administrator bypass. A
 maintainer without admin rights opens a pull request from `develop` to `main` instead.

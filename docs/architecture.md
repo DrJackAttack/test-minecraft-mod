@@ -33,19 +33,70 @@ the server.
 
 No database. Minecraft saves the mod's items and blocks in the world itself.
 
-*(recipes, loot tables, and ore generation data to be completed during implementation)*
+The mod has no recipes, loot tables, or ore generation data yet. They go in
+`src/main/resources/data/rubygear/`.
 
 ---
 
 ## 4. API Design
 
-*(to be completed during implementation — registered items and blocks, and the Fabric API features used)*
+No items or blocks are registered yet. Their ids come from `RubyGear.id(path)`, which gives
+`rubygear:<path>`.
+
+| Fabric API feature | Used for |
+|---|---|
+| Login networking (`ServerLoginNetworking`, `ClientLoginNetworking`) | The missing-mod check, on the channel `rubygear:presence` |
+| Server and client game tests | The tests in `src/gametest` |
 
 ---
 
 ## 5. Backend Architecture
 
-*(to be completed during implementation — package structure, entry points, and item and block registration)*
+### Where code lives
+
+| Folder | Holds | Loaded by |
+|---|---|---|
+| `src/main/java` | Shared code | The game and the server |
+| `src/main/resources` | `fabric.mod.json`, and later textures, recipes, and English text | The game and the server |
+| `src/client/java` | Code that uses client-only classes | The game only |
+| `src/gametest` | The game tests, a separate mod with the id `rubygear-test` | Test runs only; never in the released `.jar` |
+
+The package is `io.github.drjackattack.rubygear`; client code adds `.client` and tests add `.test`.
+
+### Entry points and registration
+
+- `RubyGear.onInitialize` runs in the game and on the server. It writes the startup line first, then
+  calls the `register()` method of each part of the mod. A new part is a class with a static
+  `register()` and one line here.
+- `RubyGearClient.onInitializeClient` runs in the game only and registers the client half.
+- The version is written once, in `gradle.properties`. The build copies it into `fabric.mod.json`, and
+  `RubyGear.version()` reads it back from Fabric Loader.
+
+### Missing-mod check
+
+`ModPresenceCheck` asks each joining game a question during login. `RubyGearClient` answers it. A game
+without the mod reports that it does not know the question, and the server disconnects it with a message
+that names Ruby Gear and its version. Login comes before Fabric compares the two sides' blocks and
+items, so this message is the one the player sees. It is plain text because that player's game has none
+of the mod's translations.
+
+### Tests
+
+Every test drives a running Minecraft and cites the requirement it checks.
+
+| Command | What runs | Use it for |
+|---|---|---|
+| `./gradlew build` | A server test (`@GameTest` method) on a development server | Blocks, items, and rules in the world |
+| `./gradlew runClientGameTest` | A client test (`FabricClientGameTest`) in a development game | Screens, and what a player sees and does |
+| `./gradlew runInstalledGameTests` | The client tests that need it, in a game with the built `.jar` in its `mods` folder | Installing, and playing on a separate server |
+
+- New test classes are listed in `src/gametest/resources/fabric.mod.json`.
+- `TestRun.current()` says which of these runs a client test is in; a test returns at once in a run it
+  is not for.
+- `InstalledServer` starts a dedicated server in its own process, open only to this computer, and always
+  stops it.
+- A test for an installed run calls `TestRun.recordPassed` last, and its task in `build.gradle` names it
+  in `requirePassed`. The task fails if a named test did not finish.
 
 ---
 
@@ -63,10 +114,17 @@ N/A — the mod runs only inside Minecraft
 
 ## 8. Container / Infrastructure
 
-*(to be completed during implementation — Gradle build, the released `.jar`, and CI)*
+- **Build:** `build.gradle`, with all versions in `gradle.properties`.
+  `gradle/gradle-daemon-jvm.properties` makes Gradle use JDK 25.
+- **Style:** Checkstyle, with the rules in `config/checkstyle/checkstyle.xml`, run by `./gradlew lint`.
+- **Released file:** `build/libs/rubygear-<version>.jar`.
+- **CI:** GitHub Actions (`.github/workflows/build.yml`) builds the mod and runs the installed game tests
+  on pull requests, pushes to `main` and `develop`, and `v*` tags. It publishes nothing.
 
 ---
 
 ## 9. Security & Access
 
-*(to be completed during implementation — no accounts or secrets of its own are planned)*
+The mod has no accounts or secrets. The line it logs when it turns a player away holds no name or
+address. The missing-mod check helps friends install the right files; it is not a security barrier, as a
+changed game could answer it. Use Minecraft's own whitelist to control who may join.

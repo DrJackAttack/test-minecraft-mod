@@ -1,0 +1,191 @@
+import net.fabricmc.loom.task.prod.ClientProductionRunTask
+
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'checkstyle'
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"rubygear" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+// Game tests live in src/gametest, in a test mod of their own.
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'rubygear-test'
+		// The owner accepted the Minecraft EULA (https://aka.ms/MinecraftEULA) for the test servers.
+		eula = true
+	}
+}
+
+configurations {
+	// What a friend puts in the mods folder beside Ruby Gear.
+	installedFabricApi {
+		canBeConsumed = false
+		transitive = false
+	}
+	// The launcher that Fabric's website gives to people who run a server.
+	serverLauncher {
+		canBeConsumed = false
+		transitive = false
+	}
+	// Runs the client game tests. Fabric API's released .jar does not contain it.
+	clientGameTestApi {
+		canBeConsumed = false
+		transitive = false
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	installedFabricApi "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	serverLauncher "net.fabricmc:fabric-installer:${project.fabric_installer_version}:server"
+	clientGameTestApi fabricApi.module("fabric-client-gametest-api-v1", project.fabric_api_version)
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+checkstyle {
+	toolVersion = project.checkstyle_version
+	maxWarnings = 0
+}
+
+tasks.register('lint') {
+	group = 'verification'
+	description = 'Checks the code style of all Java code.'
+	dependsOn tasks.withType(Checkstyle)
+}
+
+// ------------------------------------------------------------------------------------------------
+// Installed game tests: the built .jar and Fabric API in real mods folders, as a friend installs
+// them, with the server in a process of its own. Run them all with `runInstalledGameTests`.
+// ------------------------------------------------------------------------------------------------
+
+def installedClientDir = layout.buildDirectory.dir('run/installedClient')
+def missingModClientDir = layout.buildDirectory.dir('run/missingModClient')
+
+// The tests. Like the module that runs them, they are handed to the game separately and never sit in a mods folder.
+def gametestJar = tasks.register('gametestJar', Jar) {
+	from sourceSets.gametest.output
+	archiveClassifier = 'gametest'
+	destinationDirectory = layout.buildDirectory.dir('test-mods')
+}
+
+// Each run gets a server folder of its own, so that the runs can go side by side.
+def installServer = { String name ->
+	def dir = layout.buildDirectory.dir("run/${name}Server")
+	def versions = "fabric-loader-version=${project.loader_version}\ngame-version=${project.minecraft_version}\n".toString()
+
+	def mods = tasks.register("${name}ServerMods", Sync) {
+		from tasks.named("jar")
+		from configurations.installedFabricApi
+		into dir.map { it.dir("mods") }
+	}
+
+	def launcher = tasks.register("${name}ServerLauncher", Sync) {
+		inputs.property "versions", versions
+		from(configurations.serverLauncher) {
+			rename { "fabric-server-launcher.jar" }
+		}
+		into dir.map { it.dir("launcher") }
+		doLast {
+			new File(destinationDir, "install.properties").text = versions
+			new File(destinationDir.parentFile, "eula.txt").text = "eula=true\n"
+		}
+	}
+
+	return [dir: dir, tasks: [mods, launcher]]
+}
+
+def installedServer = installServer("installed")
+def missingModServer = installServer("missingMod")
+
+def installClientMods = tasks.register('installClientMods', Sync) {
+	from tasks.named('jar')
+	from configurations.installedFabricApi
+	into installedClientDir.map { it.dir('mods') }
+}
+
+def installMissingModClientMods = tasks.register('installMissingModClientMods', Sync) {
+	from configurations.installedFabricApi
+	into missingModClientDir.map { it.dir('mods') }
+}
+
+// A game that starts without running the tests also ends without an error. So each test writes its name
+// to a file when it passes (TestRun.recordPassed), and the task fails if a name is missing.
+def requirePassed = { ClientProductionRunTask task, List<String> tests ->
+	def passedFile = task.runDir.file('passed-game-tests.txt')
+	task.doFirst {
+		passedFile.get().asFile.delete()
+	}
+	task.doLast {
+		def file = passedFile.get().asFile
+		def missing = tests - (file.exists() ? file.readLines() : [])
+
+		if (!missing.isEmpty()) {
+			throw new GradleException("These game tests did not run to the end: ${missing.join(', ')}. "
+					+ "See logs/latest.log in ${file.parentFile}.")
+		}
+	}
+}
+
+def runInstalledClientGameTest = tasks.register('runInstalledClientGameTest', ClientProductionRunTask) {
+	description = 'Plays the installed mod, alone and on an installed server.'
+	dependsOn installClientMods, installedServer.tasks
+	runDir = installedClientDir
+	jvmArgs.add '-Drubygear.test.run=installed'
+	requirePassed(it, ['StartupClientGameTest', 'InstalledServerClientGameTest'])
+	jvmArgs.add installedServer.dir.map { "-Drubygear.test.serverDir=${it.asFile.absolutePath}".toString() }
+}
+
+def runMissingModClientGameTest = tasks.register('runMissingModClientGameTest', ClientProductionRunTask) {
+	description = 'Joins an installed server from a game without Ruby Gear.'
+	dependsOn installMissingModClientMods, missingModServer.tasks
+	runDir = missingModClientDir
+	jvmArgs.add '-Drubygear.test.run=missing-mod'
+	requirePassed(it, ['MissingModClientGameTest'])
+	jvmArgs.add missingModServer.dir.map { "-Drubygear.test.serverDir=${it.asFile.absolutePath}".toString() }
+}
+
+tasks.withType(ClientProductionRunTask).configureEach {
+	group = 'verification'
+	// A game test is never up to date: unchanged files do not prove that the game still plays.
+	outputs.upToDateWhen { false }
+	mods.setFrom(gametestJar, configurations.clientGameTestApi)
+	jvmArgs.add '-Dfabric.client.gametest'
+}
+
+tasks.register('runInstalledGameTests') {
+	group = 'verification'
+	description = 'Runs every game test that uses the built .jar in real mods folders.'
+	dependsOn runInstalledClientGameTest, runMissingModClientGameTest
+}

@@ -2,22 +2,28 @@
 
 > A Minecraft: Java Edition mod that adds ruby ore, a ruby gem, a ruby sword, and ruby tools.
 
-**Status:** planning. There is nothing to install yet; the steps below describe the intended setup.
+**Status:** in development. The mod loads in the game and on a server, but adds no items or blocks yet.
+There is no release to download; build the `.jar` from source as shown below.
 
 ## Install
 
 1. Install [Fabric](https://fabricmc.net/use/) for Minecraft 26.4.
 2. Put [Fabric API](https://modrinth.com/mod/fabric-api) and the Ruby Gear `.jar` in your `mods` folder.
 
-To play together, every player and the server need the same files.
+To play together, every player and the server need the same files. A player without Ruby Gear is
+turned away with a message that says to install it.
 
 ## Quick Start
 
-To run the game with the mod from source (needs JDK 25):
+Needs JDK 25. Gradle finds it even when the default `java` is an older version.
 
 ```bash
-./gradlew runClient
+./gradlew build       # Build the .jar in build/libs/, check the style, and run the server game tests
+./gradlew runClient   # Start the game with the mod
+./gradlew runServer   # Start a server with the mod (accept the Minecraft EULA in run/eula.txt first)
 ```
+
+In PowerShell, write `.\gradlew` in place of `./gradlew`.
 
 ## Documentation
 

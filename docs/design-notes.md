@@ -44,6 +44,5 @@ crashes if shared code uses them.
 
 ## 5. Known Issues and Deferred Work
 
-- The default `java` on the owner's computer is version 8; the walking-skeleton epic must point the
-  build at JDK 25.
-- No style checker or CI is chosen yet; the walking-skeleton epic decides both.
+- The GitHub Actions workflow has not run yet. After its first successful run, make its checks required
+  on `main` and `develop`.

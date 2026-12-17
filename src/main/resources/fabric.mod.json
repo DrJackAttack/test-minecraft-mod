@@ -1,0 +1,28 @@
+{
+	"schemaVersion": 1,
+	"id": "rubygear",
+	"version": "${version}",
+	"name": "Ruby Gear",
+	"description": "Adds ruby ore, rubies, a ruby sword, and ruby tools.",
+	"authors": [
+		"DrJackAttack"
+	],
+	"contact": {
+		"sources": "https://github.com/DrJackAttack/test-minecraft-mod"
+	},
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.drjackattack.rubygear.RubyGear"
+		],
+		"client": [
+			"io.github.drjackattack.rubygear.client.RubyGearClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
