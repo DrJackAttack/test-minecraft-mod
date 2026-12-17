@@ -7,7 +7,8 @@
 	"entrypoints": {
 		"fabric-gametest": [
 			"io.github.drjackattack.rubygear.test.StartupServerGameTest",
-			"io.github.drjackattack.rubygear.test.RubyOreServerGameTest"
+			"io.github.drjackattack.rubygear.test.RubyOreServerGameTest",
+			"io.github.drjackattack.rubygear.test.RubyGearServerGameTest"
 		],
 		"fabric-client-gametest": [
 			"io.github.drjackattack.rubygear.test.StartupClientGameTest",
@@ -16,7 +17,10 @@
 			"io.github.drjackattack.rubygear.test.RubyNamesAndLooksClientGameTest",
 			"io.github.drjackattack.rubygear.test.RubyCreativeMenuClientGameTest",
 			"io.github.drjackattack.rubygear.test.RubyOreLooksClientGameTest",
-			"io.github.drjackattack.rubygear.test.RubyOreGenerationClientGameTest"
+			"io.github.drjackattack.rubygear.test.RubyOreGenerationClientGameTest",
+			"io.github.drjackattack.rubygear.test.RubyGearNamesAndLooksClientGameTest",
+			"io.github.drjackattack.rubygear.test.RubyGearAttackDamageClientGameTest",
+			"io.github.drjackattack.rubygear.test.RubyGearCreativeMenuClientGameTest"
 		]
 	}
 }

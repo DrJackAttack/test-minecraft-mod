@@ -1,7 +1,7 @@
 # Ruby Gear — Architecture Document
 
-> **Note:** This document describes the as-built system after epics VTPmirY (ruby ore and rubies) and
-> x1PxazV (walking skeleton). Run `/peak-workflow:refresh-docs` after completing further epics.
+> **Note:** This document describes the as-built system after epics OvQhTkN (ruby sword and tools),
+> VTPmirY (ruby ore and rubies) and x1PxazV (walking skeleton). Run `/peak-workflow:refresh-docs` after completing further epics.
 
 ---
 
@@ -41,7 +41,10 @@ guides (for example `worldgen/feature`, not `configured_feature`); copy from the
 | Folder | Holds |
 |---|---|
 | `data/rubygear/loot_table/blocks/` | What each ore drops: itself with Silk Touch, otherwise one Ruby with Fortune's `ore_drops` bonus (copied from diamond ore) |
-| `data/rubygear/recipe/` | Smelting and blasting each ore into a Ruby |
+| `data/rubygear/recipe/` | Smelting and blasting each ore into a Ruby; crafting the five pieces of ruby gear (diamond's shapes, rubies for diamonds) |
+| `data/rubygear/advancement/recipes/` | Unlocks each ruby gear recipe in the recipe book when the player first holds a Ruby (copied from the diamond gear's) |
+| `data/rubygear/tags/item/ruby_tool_materials.json` | The items that craft and repair ruby gear: the Ruby |
+| `data/minecraft/tags/item/` | `swords`, `pickaxes`, `axes`, `shovels`, `hoes`: each ruby item in its kind's tag, so the game's enchanting and tool rules apply |
 | `data/rubygear/worldgen/feature/ore_ruby.json` | One ore vein: size 8, the stone version in stone and the deepslate version in deepslate (diamond's targets) |
 | `data/rubygear/worldgen/placed_feature/ore_ruby.json` | 6 veins per chunk, starting at heights −144 to 13 (trapezoid). A vein reaches at most 1 block above its start, so no ruby ore is at height 16 or above |
 | `data/minecraft/tags/block/` | `mineable/pickaxe` and `needs_diamond_tool`: without a diamond pickaxe or better, the ore breaks and drops nothing |
@@ -62,6 +65,7 @@ them: changing one loses that block or item from every world.
 | `rubygear:ruby_ore` | Ruby Ore, a block and its item | `registry/RubyBlocks`, `registry/RubyItems` |
 | `rubygear:deepslate_ruby_ore` | Deepslate Ruby Ore, a block and its item | `registry/RubyBlocks`, `registry/RubyItems` |
 | `rubygear:ore_ruby` | The placed ore feature added to every Overworld biome | `registry/RubyWorldGen` |
+| `rubygear:ruby_sword`, `ruby_pickaxe`, `ruby_axe`, `ruby_shovel`, `ruby_hoe` | Ruby gear | `registry/RubyItems` |
 
 | Fabric API feature | Used for |
 |---|---|
@@ -97,6 +101,14 @@ The package is `io.github.drjackattack.rubygear`; client code adds `.client` and
 - The version is written once, in `gradle.properties`. The build copies it into `fabric.mod.json`, and
   `RubyGear.version()` reads it back from Fabric Loader.
 
+### Ruby gear
+
+`RubyItems.RUBY_MATERIAL` is one `ToolMaterial` built from the game's own values: netherite's tier
+(`incorrect_for_netherite_tool`), mining speed (9.0) and damage bonus (4.0); gold's enchantability (22);
+diamond's durability (1561); repaired with `#rubygear:ruby_tool_materials`. Each item uses the netherite
+item's own damage and speed baselines (sword 3/−2.4, pickaxe 1/−2.8, axe 5/−3, shovel 1.5/−3, hoe −4/0).
+The items are not fire resistant, so they burn in lava like the Ruby.
+
 ### Missing-mod check
 
 `ModPresenceCheck` asks each joining game a question during login. `RubyGearClient` answers it. A game
@@ -116,6 +128,10 @@ Every test drives a running Minecraft and cites the requirement it checks.
 | `./gradlew runInstalledGameTests` | The client tests that need it, in a game with the built `.jar` in its `mods` folder | Installing, and playing on a separate server |
 
 - New test classes are listed in `src/gametest/resources/fabric.mod.json`.
+- `TestPlayer` joins a server test as a real survival `ServerPlayer` over an in-memory connection, so menus
+  (crafting table, enchanting table, anvil), item pickup, recipe unlocks and attack recharge work as for a
+  real player. Fabric's `FakePlayer` opens no menus and does not tick; the ore tests still use it for
+  block breaking.
 - `TestRun.current()` says which of these runs a client test is in; a test returns at once in a run it
   is not for.
 - `InstalledServer` starts a dedicated server in its own process, open only to this computer, and always

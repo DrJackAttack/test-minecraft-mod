@@ -28,3 +28,9 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - Smelting or blasting ruby ore gives a Ruby.
 - The Ruby and both ores have English names, their own pinkish-red textures, and places in the creative
   menu next to their diamond counterparts.
+- The Ruby Sword, Ruby Pickaxe, Ruby Axe, Ruby Shovel, and Ruby Hoe, crafted from rubies and sticks in the
+  diamond shapes. Their recipes unlock in the recipe book when a player first picks up a Ruby.
+- Ruby gear matches netherite in damage, attack speed, and mining speed, and the Ruby Pickaxe mines everything
+  a netherite pickaxe does. It takes enchantments as well as gold, lasts as long as diamond, is repaired with
+  rubies on an anvil, and burns in lava.
+- Ruby gear has English names, its own textures, and places in the creative menu next to the diamond gear.

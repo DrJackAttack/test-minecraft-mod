@@ -55,6 +55,29 @@ public class RubyOreServerGameTest {
 		helper.succeed();
 	}
 
+	// Cites TOR-02-9cH14cw
+	@GameTest
+	public void pickaxeOfDiamondOrBetterDropsOneRubyAndDiamondExperience(GameTestHelper helper) {
+		// The experience is random, so each ore is mined many times with each pickaxe.
+		for (Item pickaxe : List.of(Items.DIAMOND_PICKAXE, Items.NETHERITE_PICKAXE, RubyItems.RUBY_PICKAXE)) {
+			FakePlayer player = survivalPlayer(helper, new ItemStack(pickaxe));
+			String with = " with an unenchanted " + new ItemStack(pickaxe).getHoverName().getString();
+
+			for (int i = 0; i < 50; i++) {
+				for (Block ore : RUBY_ORES) {
+					Mined mined = mine(helper, player, ore);
+					helper.assertTrue(mined.broke(), name(ore) + " did not break" + with);
+					helper.assertTrue(mined.items().size() == 1 && mined.count(RubyItems.RUBY) == 1,
+							name(ore) + " dropped " + mined.items() + with + ", not exactly one Ruby");
+					helper.assertTrue(mined.experience() >= 3 && mined.experience() <= 7,
+							name(ore) + " gave " + mined.experience() + " experience" + with + ", not 3 to 7");
+				}
+			}
+		}
+
+		helper.succeed();
+	}
+
 	// Cites TOR-02-gEglwHz
 	@GameTest
 	public void silkTouchPickaxeDropsTheOreItself(GameTestHelper helper) {
