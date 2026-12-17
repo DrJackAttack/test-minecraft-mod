@@ -1,0 +1,157 @@
+{
+  "feature_id": "01",
+  "feature_file": "01-install-and-start.feature.md",
+  "generator": "haiku-sub-agent via /peak-workflow:capture-requirements",
+  "requirements": [
+    {
+      "id": "TOR-01-lET7fvV",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "The mod's name and version must be visible in the game log, so a version mismatch between friends can be spotted from the log alone."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S5",
+            "step": 5,
+            "paraphrase": "A friend checks the game log to confirm which build they are running."
+          }
+        ],
+        "claude_md": [
+          {
+            "section": "Tool Hygiene & Operability",
+            "line": "Version exposure",
+            "paraphrase": "Fabric Loader reports the version from the packaged mod metadata in the loaded-mods list, which is the version-exposure convention."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-01-8lrPLaS",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "A startup line in the game log names the mod and its version, which lets anyone confirm the installed build."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S5",
+            "step": 5,
+            "paraphrase": "A friend finds the startup line in the game log to check the version they installed."
+          },
+          {
+            "scenario": "S6",
+            "step": 3,
+            "paraphrase": "The server operator finds the same startup line in the server log after starting the server."
+          }
+        ],
+        "claude_md": [
+          {
+            "section": "Tool Hygiene & Operability",
+            "line": "Version stamped at log startup",
+            "paraphrase": "The first record the mod writes is an INFO line carrying its name and semantic version, which implements the startup-stamp convention."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-01-jhd532h",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "Log output belongs in the game's own log, where players and the operator already look for what the mod did."
+          }
+        ],
+        "claude_md": [
+          {
+            "section": "Tool Hygiene & Operability",
+            "line": "Logging convention",
+            "paraphrase": "The mod writes plain-text records with a level into Minecraft's own log file, which implements the logging convention."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-01-AffKL3E",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Friends must play together on one shared server, so a player missing the mod needs to be stopped with a clear fix instead of failing quietly (G5)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S6",
+            "step": 6,
+            "paraphrase": "A friend who lacks the mod is refused entry with a message and never reaches the world."
+          }
+        ],
+        "claude_md": [
+          {
+            "section": "Tool Hygiene & Operability",
+            "line": "Error message standard",
+            "paraphrase": "The refusal message names the missing mod and the next action the player should take, which implements the error-message standard."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-01-6y7q2lC",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Installing the mod should take one extra file beside Fabric API and nothing more (G6)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S5",
+            "step": 1,
+            "paraphrase": "The friend first installs Fabric, which this requirement assumes as its starting point."
+          },
+          {
+            "scenario": "S5",
+            "step": 2,
+            "paraphrase": "The friend places the Fabric API file and the mod jar in the mods folder, and nothing else is needed."
+          },
+          {
+            "scenario": "S5",
+            "step": 3,
+            "paraphrase": "Starting the game with those files reaches the title screen and lets the friend begin a world."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-01-mSGTOkz",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§8 — Key Business Scenarios",
+            "paraphrase": "Scenario 6 requires the server operator to add the mod by copying the same files, without other setup, to the existing group server."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S6",
+            "step": 2,
+            "paraphrase": "The operator places the Fabric API file and the mod jar in the server's mods folder."
+          },
+          {
+            "scenario": "S6",
+            "step": 3,
+            "paraphrase": "The operator starts the server and it finishes starting with the mod loaded."
+          }
+        ]
+      }
+    }
+  ],
+  "coverage_gaps": []
+}

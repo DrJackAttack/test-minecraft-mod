@@ -1,0 +1,154 @@
+{
+  "feature_id": "04",
+  "feature_file": "04-shared-server.feature.md",
+  "generator": "haiku-sub-agent via /peak-workflow:capture-requirements",
+  "requirements": [
+    {
+      "id": "TOR-04-Gs69jYs",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Players on the shared server should be able to mine ruby together and see each other's results (G5)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S4",
+            "step": 1,
+            "paraphrase": "Both players, each with the mod, join the shared server."
+          },
+          {
+            "scenario": "S4",
+            "step": 2,
+            "paraphrase": "One player mines ruby ore and the other sees the block break and the Ruby drop."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-04-FlFoXgz",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Players can trade ruby gear with each other on the server without losing what it has earned (G5)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S4",
+            "step": 3,
+            "paraphrase": "One player hands a crafted and enchanted Ruby Sword to another, and it keeps its enchantments and wear."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-04-P71Nw1n",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Friends should be able to see ruby gear in use by one another during play (G5)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S4",
+            "step": 4,
+            "paraphrase": "Each player sees the other holding and swinging ruby gear."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-04-iXygDk5",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Fighting with ruby gear on the server should work the same as alone (G5)."
+          },
+          {
+            "section": "§8 — Key Business Scenarios",
+            "paraphrase": "Scenario 4 expects ruby gear on the server to behave the same as it does in single-player."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S4",
+            "step": 5,
+            "paraphrase": "A hit with the Ruby Sword on the server does the same damage as in single-player."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-04-Uo10Qf9",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§8 — Key Business Scenarios",
+            "paraphrase": "Scenario 4 requires that nothing is lost when the group leaves and comes back."
+          },
+          {
+            "section": "§10 — Data Strategy",
+            "paraphrase": "Minecraft keeps ruby items and blocks in the world save, so the server restart must preserve them."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S4",
+            "step": 6,
+            "paraphrase": "After leaving and rejoining, ruby items in inventories and chests are still there."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-04-Er1a7tr",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Adding the mod must not change existing builds or items in the world (G7)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S6",
+            "step": 4,
+            "paraphrase": "The operator joins the existing world after adding the mod and sees that builds, chests, and items are unchanged."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-04-H6z1cmz",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Ruby ore appears in areas explored after the mod is added, even in an existing world (G7)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S6",
+            "step": 5,
+            "paraphrase": "The operator travels to unexplored land, digs deep, and finds ruby ore."
+          }
+        ]
+      }
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "gap_type": "uncovered_source",
+      "source_type": "conops_step",
+      "source_ref": "S6.1",
+      "note": "This ConOps scenario step is not covered by any TOR requirement in this feature file."
+    }
+  ]
+}
