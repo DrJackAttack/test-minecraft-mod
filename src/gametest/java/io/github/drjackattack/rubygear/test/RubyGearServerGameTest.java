@@ -485,6 +485,12 @@ public class RubyGearServerGameTest {
 						+ " is still there, at " + entity.blockPosition());
 			}
 
+			// Gone because it burned, not because the player picked it back up.
+			for (Item item : items) {
+				helper.assertTrue(!player.getInventory().contains(new ItemStack(item)),
+						"The player picked the dropped " + name(item) + " back up");
+			}
+
 			TestPlayer.leave(helper, player);
 		});
 	}

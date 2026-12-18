@@ -1,7 +1,7 @@
 # Epic OvQhTkN: Ruby sword and tools
 
 **Phase:** 2 — Rubies and ruby gear
-**Status:** Implemented — 2026-12-17
+**Status:** Complete — 2026-12-18
 **Dependencies:** Epic VTPmirY (the Ruby and ruby ore)
 **Planned by:** DrJackAttack
 **Planned:** 2026-12-17
