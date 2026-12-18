@@ -21,3 +21,16 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - The mod loads in the game and on a dedicated server from one `.jar`, beside Fabric API.
 - The game log shows `Ruby Gear v0.1.0 starting` when the mod loads.
 - A server with Ruby Gear turns away players who do not have it, with a message that says to install it.
+- Ruby ore and deepslate ruby ore, deep underground in newly generated Overworld terrain (below height 16),
+  about half as common as diamond ore.
+- Mining ruby ore needs a diamond pickaxe or better. It drops one Ruby and experience like diamond ore,
+  more rubies with Fortune, and the ore block itself with Silk Touch.
+- Smelting or blasting ruby ore gives a Ruby.
+- The Ruby and both ores have English names, their own pinkish-red textures, and places in the creative
+  menu next to their diamond counterparts.
+- The Ruby Sword, Ruby Pickaxe, Ruby Axe, Ruby Shovel, and Ruby Hoe, crafted from rubies and sticks in the
+  diamond shapes. Their recipes unlock in the recipe book when a player first picks up a Ruby.
+- Ruby gear matches netherite in damage, attack speed, and mining speed, and the Ruby Pickaxe mines everything
+  a netherite pickaxe does. It takes enchantments as well as gold, lasts as long as diamond, is repaired with
+  rubies on an anvil, and burns in lava.
+- Ruby gear has English names, its own textures, and places in the creative menu next to the diamond gear.
