@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "group": "ruby",
+  "ingredient": "rubygear:deepslate_ruby_ore",
+  "result": {
+    "id": "rubygear:ruby"
+  }
+}

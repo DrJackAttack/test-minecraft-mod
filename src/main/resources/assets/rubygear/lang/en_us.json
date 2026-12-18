@@ -1,0 +1,11 @@
+{
+  "item.rubygear.ruby": "Ruby",
+  "block.rubygear.ruby_ore": "Ruby Ore",
+  "block.rubygear.deepslate_ruby_ore": "Deepslate Ruby Ore",
+  "item.rubygear.ruby_sword": "Ruby Sword",
+  "item.rubygear.ruby_shovel": "Ruby Shovel",
+  "item.rubygear.ruby_pickaxe": "Ruby Pickaxe",
+  "item.rubygear.ruby_axe": "Ruby Axe",
+  "item.rubygear.ruby_hoe": "Ruby Hoe",
+  "tag.item.rubygear.ruby_tool_materials": "Ruby Tool Materials"
+}
