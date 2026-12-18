@@ -1,7 +1,8 @@
 # Ruby Gear — Design Decision Notes
 
-> **Note:** This document records the design decisions behind the as-built system, from epics VTPmirY
-> and x1PxazV. Run `/peak-workflow:refresh-docs` after completing further epics to add their decisions.
+> **Note:** This document records the design decisions behind the as-built system, from epics OvQhTkN
+> (ruby sword and tools), VTPmirY (ruby ore and rubies) and x1PxazV (walking skeleton). Run
+> `/peak-workflow:refresh-docs` after completing further epics to add their decisions.
 
 ---
 
@@ -80,8 +81,10 @@ generated terrain is changed; existing worlds keep their terrain.
 
 ## 9. Ids Are Permanent
 
-**Decision:** Ids are `rubygear:ruby`, `rubygear:ruby_ore`, `rubygear:deepslate_ruby_ore`, and the placed
-feature `rubygear:ore_ruby`. Changing one loses that block or item from every world that holds it.
+**Decision:** Ids are `rubygear:ruby`, `rubygear:ruby_ore`, `rubygear:deepslate_ruby_ore`, the placed
+feature `rubygear:ore_ruby`, the tools `rubygear:ruby_sword`, `ruby_pickaxe`, `ruby_axe`, `ruby_shovel`,
+`ruby_hoe`, and the repair tag `rubygear:ruby_tool_materials`. Changing one loses that block or item from
+every world that holds it.
 
 **Rationale:** Minecraft saves blocks and items by id in the world itself, with no database to migrate.
 
@@ -129,6 +132,25 @@ default in a new Minecraft 26.4 server.
 **Rationale:** The missing-mod check helps friends install the right files; it is not an access control.
 The whitelist controls who may join.
 
+## 15. Ruby Gear Uses the Netherite Tier With Gold and Diamond Values
+
+**Decision:** All five ruby tools share one `ToolMaterial`: netherite's tier (`incorrect_for_netherite_tool`),
+mining speed, and damage bonus; gold's enchantability; diamond's durability; repaired with the tag
+`#rubygear:ruby_tool_materials`. No fire resistance is set, so the tools burn in lava like the Ruby. Each
+item keeps the netherite item's own damage and speed baselines.
+
+**Rationale:** Ruby gear should mine, hit, and enchant like the materials the owner already knows, without
+new rules. Leaving out fire resistance keeps it in line with the Ruby, which also burns.
+
+## 16. Server Tests Use a Real Player for Menus and Pickup
+
+**Decision:** Server tests that craft, enchant, repair, pick up items, or attack use `TestPlayer`, a real
+survival `ServerPlayer` joined over an in-memory connection. The ore tests still use Fabric's `FakePlayer`
+for block breaking.
+
+**Rationale:** Fabric's `FakePlayer` opens no menus and does not tick, so menus, pickup, and recipe unlocks
+could not be checked through it. A real player meets the same rules a friend does.
+
 ---
 
 ## Known Issues and Deferred Work
@@ -156,5 +178,7 @@ The whitelist controls who may join.
   still run before Fabric's comparison once the mod registers blocks. With the ruby blocks and items
   registered, `./gradlew runInstalledGameTests` (including the missing-mod test, TOR-01-AffKL3E) passed in
   the ruby ore epic's implementation and again at its wrapup. Re-run it whenever an epic adds registrations.
+- **Owner's in-game look at ruby gear is not done.** The owner has not yet looked at the ruby tool textures
+  in `./gradlew runClient`; the client-test screenshots stand in for it.
 - **Parallel probe runs.** During parallel runs without Ruby Gear, one game stalled for about 4 minutes before
   joining, and one crashed natively while loading textures. Neither was traced to this mod's code.
