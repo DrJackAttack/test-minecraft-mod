@@ -11,6 +11,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.world.InteractionHand;
@@ -67,6 +68,14 @@ final class TestPlayer {
 			}
 		});
 		return testPlayer;
+	}
+
+	/**
+	 * Tells the server that the player's game has loaded the world, as a real game does. Until then the server lets
+	 * nothing hurt the player.
+	 */
+	static void finishLoading(ServerPlayer player) {
+		player.connection.handleAcceptPlayerLoad(new ServerboundPlayerLoadedPacket());
 	}
 
 	/** The player leaves the server. */

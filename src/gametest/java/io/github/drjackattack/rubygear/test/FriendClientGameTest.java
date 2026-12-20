@@ -1,10 +1,13 @@
 package io.github.drjackattack.rubygear.test;
 
+import java.util.stream.Stream;
+
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.state.ArmedEntityRenderState;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -20,12 +23,15 @@ import io.github.drjackattack.rubygear.registry.RubyItems;
 
 /**
  * The second of two players on a server, in a game of their own that {@link TwoPlayersClientGameTest} starts. When the
- * first player mines ruby ore, gives a worn and enchanted Ruby Sword away, and swings each piece of ruby gear, then
- * this player sees the ore go and the Ruby drop, gets the same sword, and sees each item with its own texture.
+ * first player mines ruby ore, gives a worn and enchanted Ruby Sword away, swings each piece of ruby gear, and puts on
+ * each piece of ruby armor, then this player sees the ore go and the Ruby drop, gets the same sword, and sees each item
+ * and each worn piece with its own texture.
  */
-// Cites TOR-04-Gs69jYs, TOR-04-FlFoXgz, TOR-04-P71Nw1n
+// Cites TOR-04-Gs69jYs, TOR-04-FlFoXgz, TOR-04-P71Nw1n, TOR-05-F31gzCt
 public class FriendClientGameTest implements FabricClientGameTest {
 	private static final int WALK_TIMEOUT_TICKS = 400;
+	/** The fewest ruby pixels a worn piece adds to the picture of the other player. */
+	private static final int WORN_PIECE_PIXELS = 200;
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
@@ -46,6 +52,7 @@ public class FriendClientGameTest implements FabricClientGameTest {
 				seeSwung(context, signals, item);
 			}
 
+			seeArmorWorn(context, signals);
 			InstalledServer.disconnect(context);
 			TestRun.recordPassed(getClass());
 		} catch (RuntimeException | Error e) {
@@ -123,6 +130,33 @@ public class FriendClientGameTest implements FabricClientGameTest {
 					"The " + name + " in the other player's hand is drawn with " + texture);
 		});
 		signals.send("saw-" + name);
+	}
+
+	/** TOR-05-F31gzCt: what this game draws on the other player as they put on each piece of ruby armor. */
+	private static void seeArmorWorn(ClientGameTestContext context, Signals signals) {
+		signals.await(context, "armor-ready");
+		// Without the HUD, so that only the world is in the picture.
+		context.getInput().pressKey(options -> options.keyToggleGui);
+		WornLooks.Colors bare = WornLooks.look(context, "friend-sees-no-armor");
+		signals.send("saw-no-armor");
+
+		for (Item item : TwoPlayersClientGameTest.rubyArmor()) {
+			String name = BuiltInRegistries.ITEM.getKey(item).getPath();
+			signals.await(context, "wearing-" + name);
+			context.waitFor(client -> {
+				HumanoidRenderState drawn = (HumanoidRenderState) drawnFirstPlayer(client);
+				return Stream.of(drawn.headEquipment, drawn.chestEquipment, drawn.legsEquipment, drawn.feetEquipment)
+						.anyMatch(stack -> stack.is(item));
+			});
+			WornLooks.Colors worn = WornLooks.look(context, "friend-sees-" + name);
+			StartupChecks.check(worn.ruby() >= bare.ruby() + WORN_PIECE_PIXELS,
+					"The worn " + name + " does not show on the other player: " + worn + ", before " + bare);
+			StartupChecks.check(worn.missing() <= bare.missing(),
+					"The worn " + name + " on the other player shows the missing-texture pattern: " + worn);
+			signals.send("saw-" + name);
+		}
+
+		context.getInput().pressKey(options -> options.keyToggleGui);
 	}
 
 	/** The first player as this game is about to draw them. */

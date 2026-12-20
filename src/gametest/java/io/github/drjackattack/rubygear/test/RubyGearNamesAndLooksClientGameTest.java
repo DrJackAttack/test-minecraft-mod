@@ -1,17 +1,16 @@
 package io.github.drjackattack.rubygear.test;
 
+import static io.github.drjackattack.rubygear.test.InventoryView.checkOwnTexture;
+import static io.github.drjackattack.rubygear.test.InventoryView.inventoryStack;
+
 import java.util.LinkedHashMap;
 import java.util.Map;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.client.renderer.item.ItemStackRenderState;
-import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -24,8 +23,6 @@ import io.github.drjackattack.rubygear.registry.RubyItems;
  */
 // Cites TOR-03-9PbcFtd
 public class RubyGearNamesAndLooksClientGameTest implements FabricClientGameTest {
-	private static final String MISSING_TEXTURE = "minecraft:missingno";
-
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		if (TestRun.current() != TestRun.DEVELOPMENT) {
@@ -83,29 +80,5 @@ public class RubyGearNamesAndLooksClientGameTest implements FabricClientGameTest
 				context.takeScreenshot(name + "-in-hand");
 			}
 		}
-	}
-
-	private static ItemStack inventoryStack(Minecraft client, Item item) {
-		for (int i = 0; i < client.player.getInventory().getContainerSize(); i++) {
-			ItemStack stack = client.player.getInventory().getItem(i);
-
-			if (stack.is(item)) {
-				return stack;
-			}
-		}
-
-		throw new AssertionError("The inventory holds no " + BuiltInRegistries.ITEM.getKey(item));
-	}
-
-	/** Checks that the item's model in this view draws the mod's own texture for it. */
-	private static void checkOwnTexture(Minecraft client, ItemStack stack, ItemDisplayContext view, String where) {
-		ItemStackRenderState state = new ItemStackRenderState();
-		client.getItemModelResolver().updateForTopItem(state, stack, view, client.level, client.player, 0);
-		Material.Baked particle = state.pickParticleMaterial(RandomSource.create(0));
-		StartupChecks.check(particle != null, where + ": no model");
-		String texture = particle.sprite().contents().name().toString();
-		String own = "rubygear:item/" + BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
-		StartupChecks.check(!texture.equals(MISSING_TEXTURE), where + " shows the missing-texture pattern");
-		StartupChecks.check(texture.equals(own), where + " shows " + texture + ", not its own texture " + own);
 	}
 }

@@ -3,7 +3,7 @@
 	"id": "rubygear",
 	"version": "${version}",
 	"name": "Ruby Gear",
-	"description": "Adds ruby ore, rubies, a ruby sword, and ruby tools.",
+	"description": "Adds ruby ore, rubies, a ruby sword, ruby tools, and ruby armor.",
 	"authors": [
 		"DrJackAttack"
 	],

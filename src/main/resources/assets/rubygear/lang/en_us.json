@@ -7,5 +7,10 @@
   "item.rubygear.ruby_pickaxe": "Ruby Pickaxe",
   "item.rubygear.ruby_axe": "Ruby Axe",
   "item.rubygear.ruby_hoe": "Ruby Hoe",
-  "tag.item.rubygear.ruby_tool_materials": "Ruby Tool Materials"
+  "item.rubygear.ruby_helmet": "Ruby Helmet",
+  "item.rubygear.ruby_chestplate": "Ruby Chestplate",
+  "item.rubygear.ruby_leggings": "Ruby Leggings",
+  "item.rubygear.ruby_boots": "Ruby Boots",
+  "tag.item.rubygear.ruby_tool_materials": "Ruby Tool Materials",
+  "tag.item.rubygear.repairs_ruby_armor": "Repairs Ruby Armor"
 }

@@ -23,6 +23,34 @@ Sword     Pickaxe    Axe      Shovel    Hoe
  S           S          S       S          S
 ```
 
+## Armor
+
+```
+Helmet    Chestplate    Leggings    Boots
+R R R     R   R         R R R       R   R
+R   R     R R R         R   R       R   R
+          R R R         R   R
+```
+
+The helmet takes 5 rubies, the chestplate 8, the leggings 7, and the boots 4: 24 for the full set.
+
+| Item | Armor | Armor toughness | Knockback resistance |
+|---|---|---|---|
+| Ruby Helmet | 3 | 3 | 1 |
+| Ruby Chestplate | 8 | 3 | 1 |
+| Ruby Leggings | 6 | 3 | 1 |
+| Ruby Boots | 3 | 3 | 1 |
+
+| Compared with | Ruby armor |
+|---|---|
+| Netherite | The same protection from damage and knockback |
+| Diamond | Lasts just as long |
+| Gold | Takes enchantments just as well |
+
+- **Repair** ruby armor on an anvil with rubies.
+- **Decorate** it with any armor trim at a smithing table, like the game's own armor.
+- **It burns.** Unlike netherite, ruby armor is destroyed by fire and lava.
+
 ## Stats
 
 | Item | Attack damage | Attacks per second |
@@ -51,5 +79,6 @@ In a world with cheats on, or as a server operator:
 /give @s rubygear:ruby_sword
 ```
 
-The other items are `ruby_pickaxe`, `ruby_axe`, `ruby_shovel`, `ruby_hoe`, `ruby_ore`, and
-`deepslate_ruby_ore`, each written after `rubygear:`.
+The other items are `ruby_pickaxe`, `ruby_axe`, `ruby_shovel`, `ruby_hoe`, `ruby_helmet`,
+`ruby_chestplate`, `ruby_leggings`, `ruby_boots`, `ruby_ore`, and `deepslate_ruby_ore`, each written after
+`rubygear:`.

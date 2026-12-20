@@ -1,7 +1,7 @@
 # Epic 8eYMuov: Ruby armor
 
 **Phase:** 4 — Ruby armor and its light
-**Status:** Not Started
+**Status:** Implemented — 2026-12-19
 **Dependencies:** Epic OvQhTkN (ruby items and how they are registered), Epic 3WAQqIv (checks with two players)
 **Planned by:** DrJackAttack
 **Planned:** 2026-12-19

@@ -8,7 +8,8 @@
 		"fabric-gametest": [
 			"io.github.drjackattack.rubygear.test.StartupServerGameTest",
 			"io.github.drjackattack.rubygear.test.RubyOreServerGameTest",
-			"io.github.drjackattack.rubygear.test.RubyGearServerGameTest"
+			"io.github.drjackattack.rubygear.test.RubyGearServerGameTest",
+			"io.github.drjackattack.rubygear.test.RubyArmorServerGameTest"
 		],
 		"fabric-client-gametest": [
 			"io.github.drjackattack.rubygear.test.StartupClientGameTest",
@@ -26,7 +27,12 @@
 			"io.github.drjackattack.rubygear.test.RubyOreGenerationClientGameTest",
 			"io.github.drjackattack.rubygear.test.RubyGearNamesAndLooksClientGameTest",
 			"io.github.drjackattack.rubygear.test.RubyGearAttackDamageClientGameTest",
-			"io.github.drjackattack.rubygear.test.RubyGearCreativeMenuClientGameTest"
+			"io.github.drjackattack.rubygear.test.RubyGearCreativeMenuClientGameTest",
+			"io.github.drjackattack.rubygear.test.RubyArmorProtectionClientGameTest",
+			"io.github.drjackattack.rubygear.test.RubyArmorProtectionValuesClientGameTest",
+			"io.github.drjackattack.rubygear.test.RubyArmorNamesAndLooksClientGameTest",
+			"io.github.drjackattack.rubygear.test.RubyArmorTrimClientGameTest",
+			"io.github.drjackattack.rubygear.test.RubyArmorCreativeMenuClientGameTest"
 		]
 	}
 }

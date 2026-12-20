@@ -204,6 +204,16 @@ again later.
 **Rationale:** A test can confirm a texture is loaded, but not that a ruby tool reads as ruby in a swing. The
 checklist names the exact steps, so the judgment can be repeated.
 
+## 23. Ruby Armor Is One Material, With Its Own Repair Tag, and Its Worn Look Is Checked by Colour
+
+**Decision:** The four armor pieces share one `ArmorMaterial`: netherite's defense, toughness and knockback
+resistance, gold's enchantability, diamond's durability factor, all read from the game's materials. Repair uses
+its own tag, `rubygear:repairs_ruby_armor`, apart from the tools' tag. Client tests check worn armor by
+counting screenshot pixels by hue against a white wall.
+
+**Rationale:** The values follow the game if it changes them. The game keeps tool and armor repair in separate
+tags too. A worn texture has no single state to ask for, so the picture is the evidence that it shows.
+
 ---
 
 ## Known Issues and Deferred Work
