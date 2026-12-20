@@ -224,8 +224,9 @@ N/A — the mod runs only inside Minecraft
   `gradle/gradle-daemon-jvm.properties` makes Gradle use JDK 25.
 - **Style:** Checkstyle, with the rules in `config/checkstyle/checkstyle.xml`, run by `./gradlew lint`.
 - **Released file:** `build/libs/rubygear-<version>.jar`.
-- **CI:** GitHub Actions (`.github/workflows/build.yml`) builds the mod and runs the installed game tests
-  on pull requests, pushes to `main` and `develop`, and `v*` tags. It publishes nothing.
+- **CI:** GitHub Actions (`.github/workflows/build.yml`) compiles the mod and its tests on pull requests,
+  pushes to `main` and `develop`, and `v*` tags. It runs no tests and publishes nothing; the game tests
+  run on a maintainer's computer.
 
 ---
 

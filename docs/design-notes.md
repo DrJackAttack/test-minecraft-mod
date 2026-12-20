@@ -254,10 +254,10 @@ rules `SuitLight` copies from `BlockLightEngine`.
 
 - **The suit's light is not checked by a person.** It is checked by game tests and their screenshots, not in
   `./gradlew runClient`.
-- **Three games and a server at once need memory.** The three-player run passed locally; it is unproven on
-  GitHub's runner.
-- **GitHub Actions has not run yet.** It first runs when a pull request is opened. After its first
-  successful run, make its checks required on `main` and `develop`.
+- **Three games and a server at once need memory.** The three-player run passed locally.
+- **GitHub only compiles the mod.** Since 2026-12-20 it runs no tests, at the owner's choice. Run
+  `./gradlew build`, `./gradlew runClientGameTest` and `./gradlew runInstalledGameTests` locally before a
+  merge or release.
 - **Disconnect message can show as "Disconnected".** Minecraft's client sometimes shows its generic
   "Disconnected" instead of the server's missing-mod message, because `Connection.disconnect` closes the
   channel before it stores the reason. This happened in 1 of 5 runs during the walking skeleton. The
@@ -294,8 +294,5 @@ rules `SuitLight` copies from `BlockLightEngine`.
   gold in recorded runs, close to its 5% limit.
 - **Server restart test failed once.** `ServerRestartClientGameTest` failed once during the armor epic's build
   session and passed on the next run. It may recur under load.
-- **CI time limit is unproven.** Whether GitHub's build fits its 30-minute limit with the two-game runs is
-  unproven until the branch is pushed. At wrapup on 2026-12-19, the build, client tests and installed tests together took about 4 minutes
-  locally.
 - **Parallel probe runs.** During parallel runs without Ruby Gear, one game stalled for about 4 minutes before
   joining, and one crashed natively while loading textures. Neither was traced to this mod's code.
