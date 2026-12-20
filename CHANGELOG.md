@@ -34,4 +34,11 @@ This project adheres to [Semantic Versioning](https://semver.org/).
   a netherite pickaxe does. It takes enchantments as well as gold, lasts as long as diamond, is repaired with
   rubies on an anvil, and burns in lava.
 - Ruby gear has English names, its own textures, and places in the creative menu next to the diamond gear.
+- The Ruby Helmet, Ruby Chestplate, Ruby Leggings, and Ruby Boots, crafted from 5, 8, 7, and 4 rubies in the
+  diamond shapes. Their recipes unlock in the recipe book when a player first picks up a Ruby.
+- Ruby armor protects from damage and knockback like netherite, takes enchantments as well as gold, lasts as
+  long as diamond, is repaired with rubies on an anvil, takes armor trims at a smithing table, and burns in
+  lava.
+- Ruby armor has English names, its own textures in the inventory and when worn, and places in the creative
+  menu next to the diamond armor.
 - An installation guide for players and server owners, and a player guide.

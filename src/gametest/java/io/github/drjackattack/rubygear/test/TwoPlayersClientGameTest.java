@@ -19,9 +19,10 @@ import io.github.drjackattack.rubygear.registry.RubyItems;
 
 /**
  * Two players with Ruby Gear on an installed server, each in a game of their own. This is the first player, who mines,
- * crafts, gives, and swings. {@link FriendClientGameTest} is the second, who checks what they see and get.
+ * crafts, gives, swings, and puts on armor. {@link FriendClientGameTest} is the second, who checks what they see and
+ * get.
  */
-// Cites TOR-04-Gs69jYs, TOR-04-FlFoXgz, TOR-04-P71Nw1n
+// Cites TOR-04-Gs69jYs, TOR-04-FlFoXgz, TOR-04-P71Nw1n, TOR-05-F31gzCt
 public class TwoPlayersClientGameTest implements FabricClientGameTest {
 	static final String FIRST_PLAYER = "Miner";
 	static final String FRIEND = "Friend";
@@ -56,6 +57,7 @@ public class TwoPlayersClientGameTest implements FabricClientGameTest {
 				friendSeesOreMined(context, server, friend);
 				friendGetsTheSameSword(context, server, friend);
 				friendSeesGearSwung(context, server, friend);
+				friendSeesArmorWorn(context, server, friend);
 				friend.awaitPassed(context, FriendClientGameTest.class);
 			}
 
@@ -178,6 +180,33 @@ public class TwoPlayersClientGameTest implements FabricClientGameTest {
 			friend.await(context, "saw-" + name,
 					() -> context.getInput().pressKey(options -> options.keyAttack));
 		}
+	}
+
+	/** TOR-05-F31gzCt: one player puts on each piece of ruby armor in turn while the other looks at them. */
+	private static void friendSeesArmorWorn(ClientGameTestContext context, InstalledServer server, SecondGame friend) {
+		server.run(context, "clear " + FIRST_PLAYER);
+		context.waitFor(client -> client.player.getInventory().isEmpty());
+		// Nothing else red in the friend's view: the Ruby that still lies on the ground turns, and so changes size.
+		server.run(context, "kill @e[type=item]");
+		server.run(context, "setblock " + coordinates(CRAFTING_TABLE) + " air", "Changed the block");
+		server.run(context, "setblock " + coordinates(ENCHANTING_TABLE) + " air", "Changed the block");
+		friend.send("armor-ready", "");
+		friend.await(context, "saw-no-armor");
+
+		for (Item item : rubyArmor()) {
+			String name = BuiltInRegistries.ITEM.getKey(item).getPath();
+			server.run(context, "clear " + FIRST_PLAYER);
+			server.run(context, "item replace entity " + FIRST_PLAYER + " hotbar.0 with rubygear:" + name);
+			WornLooks.putOn(context, item);
+			friend.send("wearing-" + name, "");
+			friend.await(context, "saw-" + name);
+		}
+	}
+
+	/** A method, not a constant, as for {@link #rubyGear}. */
+	static List<Item> rubyArmor() {
+		return List.of(RubyItems.RUBY_HELMET, RubyItems.RUBY_CHESTPLATE, RubyItems.RUBY_LEGGINGS,
+				RubyItems.RUBY_BOOTS);
 	}
 
 	/** A method, not a constant: the game loads this class in runs without Ruby Gear, too. */

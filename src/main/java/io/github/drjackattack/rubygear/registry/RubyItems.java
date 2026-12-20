@@ -8,12 +8,18 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorMaterials;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAsset;
+import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 
@@ -49,6 +55,28 @@ public final class RubyItems {
 	public static final Item RUBY_HOE = register("ruby_hoe", Item::new,
 			new Item.Properties().hoe(RUBY_MATERIAL, -4.0F, 0.0F));
 
+	/** The items that repair ruby armor on an anvil. The game keeps tool and armor repair in separate tags too. */
+	public static final TagKey<Item> REPAIRS_RUBY_ARMOR = TagKey.create(Registries.ITEM,
+			RubyGear.id("repairs_ruby_armor"));
+
+	/** The textures shown on a player who wears ruby armor. */
+	public static final ResourceKey<EquipmentAsset> RUBY_ARMOR_ASSET = ResourceKey.create(EquipmentAssets.ROOT_ID,
+			RubyGear.id("ruby"));
+
+	/**
+	 * Ruby armor: netherite's protection, toughness, and knockback resistance; gold's enchantability; diamond's
+	 * durability. Not fire resistant, so it burns in lava.
+	 */
+	public static final ArmorMaterial RUBY_ARMOR_MATERIAL = new ArmorMaterial(ArmorMaterials.DIAMOND.durability(),
+			ArmorMaterials.NETHERITE.defense(), ArmorMaterials.GOLD.enchantmentValue(),
+			SoundEvents.ARMOR_EQUIP_DIAMOND, ArmorMaterials.NETHERITE.toughness(),
+			ArmorMaterials.NETHERITE.knockbackResistance(), REPAIRS_RUBY_ARMOR, RUBY_ARMOR_ASSET);
+
+	public static final Item RUBY_HELMET = registerArmor("ruby_helmet", ArmorType.HELMET);
+	public static final Item RUBY_CHESTPLATE = registerArmor("ruby_chestplate", ArmorType.CHESTPLATE);
+	public static final Item RUBY_LEGGINGS = registerArmor("ruby_leggings", ArmorType.LEGGINGS);
+	public static final Item RUBY_BOOTS = registerArmor("ruby_boots", ArmorType.BOOTS);
+
 	private RubyItems() {
 	}
 
@@ -64,6 +92,10 @@ public final class RubyItems {
 			insertAfterIfPresent(output, Items.DIAMOND_PICKAXE, RUBY_PICKAXE);
 			insertAfterIfPresent(output, Items.DIAMOND_AXE, RUBY_AXE);
 			insertAfterIfPresent(output, Items.DIAMOND_HOE, RUBY_HOE);
+			insertAfterIfPresent(output, Items.DIAMOND_HELMET, RUBY_HELMET);
+			insertAfterIfPresent(output, Items.DIAMOND_CHESTPLATE, RUBY_CHESTPLATE);
+			insertAfterIfPresent(output, Items.DIAMOND_LEGGINGS, RUBY_LEGGINGS);
+			insertAfterIfPresent(output, Items.DIAMOND_BOOTS, RUBY_BOOTS);
 		});
 	}
 
@@ -77,6 +109,10 @@ public final class RubyItems {
 		ResourceKey<Block> blockKey = BuiltInRegistries.BLOCK.getResourceKey(block).orElseThrow();
 		return register(blockKey.identifier().getPath(), properties -> new BlockItem(block, properties),
 				new Item.Properties().useBlockDescriptionPrefix());
+	}
+
+	private static Item registerArmor(String name, ArmorType type) {
+		return register(name, Item::new, new Item.Properties().humanoidArmor(RUBY_ARMOR_MATERIAL, type));
 	}
 
 	private static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {

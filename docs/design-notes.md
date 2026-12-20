@@ -1,8 +1,8 @@
 # Ruby Gear — Design Decision Notes
 
 > **Note:** This document records the design decisions behind the as-built system, from epics 3WAQqIv
-> (playing on the shared server), OvQhTkN (ruby sword and tools), VTPmirY (ruby ore and rubies) and
-> x1PxazV (walking skeleton). Run
+> (playing on the shared server), OvQhTkN (ruby sword and tools), 8eYMuov (ruby armor), VTPmirY (ruby ore and
+> rubies) and x1PxazV (walking skeleton). Run
 > `/peak-workflow:refresh-docs` after completing further epics to add their decisions.
 
 ---
@@ -84,8 +84,9 @@ generated terrain is changed; existing worlds keep their terrain.
 
 **Decision:** Ids are `rubygear:ruby`, `rubygear:ruby_ore`, `rubygear:deepslate_ruby_ore`, the placed
 feature `rubygear:ore_ruby`, the tools `rubygear:ruby_sword`, `ruby_pickaxe`, `ruby_axe`, `ruby_shovel`,
-`ruby_hoe`, and the repair tag `rubygear:ruby_tool_materials`. Changing one loses that block or item from
-every world that holds it.
+`ruby_hoe`, the armor `rubygear:ruby_helmet`, `ruby_chestplate`, `ruby_leggings`, and `ruby_boots`, and the
+repair tags `rubygear:ruby_tool_materials` and `rubygear:repairs_ruby_armor`. Changing one loses that block or
+item from every world that holds it.
 
 **Rationale:** Minecraft saves blocks and items by id in the world itself, with no database to migrate.
 
@@ -197,12 +198,26 @@ one. Waiting for a quiet visit keeps the saved blocks stable, so the test can co
 
 ## 22. Operator-Observed Requirements Are Judged by a Person
 
-**Decision:** A requirement marked operator-observed (TOR-04-P71Nw1n) is judged by a person with a checklist in
-`tests/manual/`, in the running games. The friend's game also saves screenshots, so the result can be checked
-again later.
+**Decision:** A requirement marked operator-observed (TOR-02-KfFaNDK, TOR-04-P71Nw1n, TOR-05-F31gzCt) is judged
+by a person with a checklist in `tests/manual/`. The two-player ones are judged in the running games. The friend's
+game also saves screenshots, so the result can be checked again later. TOR-02-KfFaNDK has a recorded PASS
+(2026-12-17). TOR-04-P71Nw1n has a recorded PASS (2026-12-19). TOR-05-F31gzCt has no person's result yet: its
+automated two-game check in `runTwoPlayersClientGameTest` passes, but it stays unverified until a person follows
+its checklist.
 
-**Rationale:** A test can confirm a texture is loaded, but not that a ruby tool reads as ruby in a swing. The
-checklist names the exact steps, so the judgment can be repeated.
+**Rationale:** A test can confirm a texture is loaded, but not that a ruby tool reads as ruby in a swing, or that
+a ruby helmet reads as armor on another player. The checklist names the exact steps, so the judgment can be
+repeated.
+
+## 23. Ruby Armor Is One Material, With Its Own Repair Tag, and Its Worn Look Is Checked by Colour
+
+**Decision:** The four armor pieces share one `ArmorMaterial`: netherite's defense, toughness and knockback
+resistance, gold's enchantability, diamond's durability factor, all read from the game's materials. Repair uses
+its own tag, `rubygear:repairs_ruby_armor`, apart from the tools' tag. Client tests check worn armor by
+counting screenshot pixels by hue against a white wall.
+
+**Rationale:** The values follow the game if it changes them. The game keeps tool and armor repair in separate
+tags too. A worn texture has no single state to ask for, so the picture is the evidence that it shows.
 
 ---
 
@@ -235,6 +250,17 @@ checklist names the exact steps, so the judgment can be repeated.
   colour, swinging) was observed by the owner in the two-window check (TOR-04-P71Nw1n, 2026-12-19). The look
   of the ruby tools in the inventory in `./gradlew runClient` is not recorded; the client-test screenshots
   stand in for it.
+- **Ruby armor is not yet seen by a person on a server.** TOR-05-F31gzCt (other players see the ruby armor a
+  player wears) has no recorded result in `tests/manual/TOR-05-F31gzCt.md`. Its automated check passes. Follow the
+  checklist, then record the result there.
+- **Ruby armor's in-game look is not checked by hand.** The worn, inventory, and trimmed looks of the armor are
+  checked by client tests and screenshots, not by a person in `./gradlew runClient`.
+- **Armor enchanting test can fail at random.** The armor enchanting check is random, with the sample size and
+  limit its requirement sets. From four recorded runs, a false failure is estimated at about 1 run in 100.
+- **Ruby Hoe enchanting margin is small.** The Ruby Hoe enchanting check (TOR-03-3CnRvjW) was up to 4.5% below
+  gold in recorded runs, close to its 5% limit.
+- **Server restart test failed once.** `ServerRestartClientGameTest` failed once during the armor epic's build
+  session and passed on the next run. It may recur under load.
 - **CI time limit is unproven.** Whether GitHub's build fits its 30-minute limit with the two-game runs is
   unproven until the branch is pushed. At wrapup on 2026-12-19, the build, client tests and installed tests together took about 4 minutes
   locally.

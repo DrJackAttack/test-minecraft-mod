@@ -1,5 +1,9 @@
 package io.github.drjackattack.rubygear.test;
 
+import static io.github.drjackattack.rubygear.test.TestArea.floor;
+import static io.github.drjackattack.rubygear.test.TestArea.name;
+import static io.github.drjackattack.rubygear.test.TestArea.pairs;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -7,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.stream.Stream;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
@@ -24,7 +29,6 @@ import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.inventory.CraftingMenu;
-import net.minecraft.world.inventory.EnchantmentMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -34,7 +38,6 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.EnchantingTableBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
@@ -330,47 +333,12 @@ public class RubyGearServerGameTest {
 	// Cites TOR-03-3CnRvjW
 	@GameTest(maxTicks = 400)
 	public void rubyGearEnchantsLikeGoldAndBetterThanNetherite(GameTestHelper helper) {
-		final int times = 1000;
-		BlockPos table = new BlockPos(3, 1, 3);
-		helper.setBlock(table.below(), Blocks.STONE);
-		helper.setBlock(table, Blocks.ENCHANTING_TABLE);
-		int shelves = 0;
-
-		for (BlockPos offset : EnchantingTableBlock.BOOKSHELF_OFFSETS) {
-			if (shelves < 15) {
-				helper.setBlock(table.offset(offset), Blocks.BOOKSHELF);
-				shelves++;
-			}
-		}
-
-		TestPlayer tester = TestPlayer.join(helper, table.west());
-		ServerPlayer player = tester.player();
-		TestPlayer.useBlock(helper, player, table);
-		helper.assertTrue(player.containerMenu instanceof EnchantmentMenu, "Using the enchanting table opened nothing");
-
-		Map<Item, Double> average = new LinkedHashMap<>();
+		List<Item> enchanted = RUBY_GEAR.stream()
+				.flatMap(ruby -> Stream.of(ruby, GOLDEN.get(ruby), NETHERITE.get(ruby)))
+				.toList();
+		Map<Item, Double> average = TestArea.averageEnchantmentLevels(helper, enchanted, 1000);
 
 		for (Item ruby : RUBY_GEAR) {
-			for (Item item : List.of(ruby, GOLDEN.get(ruby), NETHERITE.get(ruby))) {
-				long total = 0;
-
-				for (int i = 0; i < times; i++) {
-					player.setExperienceLevels(30);
-					TestPlayer.put(player, 0, new ItemStack(item));
-					TestPlayer.put(player, 1, new ItemStack(Items.LAPIS_LAZULI, 3));
-					EnchantmentMenu menu = (EnchantmentMenu) player.containerMenu;
-					helper.assertTrue(menu.costs[2] == 30,
-							"With 15 bookshelves the highest offer for " + name(item) + " is level " + menu.costs[2]);
-					helper.assertTrue(menu.clickMenuButton(player, 2), "The highest offer for " + name(item)
-							+ " could not be taken");
-					ItemStack enchanted = TestPlayer.take(player, 0);
-					TestPlayer.take(player, 1);
-					total += totalLevels(enchanted.getEnchantments());
-				}
-
-				average.put(item, total / (double) times);
-			}
-
 			double rubyAverage = average.get(ruby);
 			double goldAverage = average.get(GOLDEN.get(ruby));
 			double netheriteAverage = average.get(NETHERITE.get(ruby));
@@ -382,7 +350,6 @@ public class RubyGearServerGameTest {
 			helper.assertTrue(rubyAverage > netheriteAverage, report + ": not above netherite");
 		}
 
-		TestPlayer.leave(helper, player);
 		helper.succeed();
 	}
 
@@ -495,15 +462,6 @@ public class RubyGearServerGameTest {
 		});
 	}
 
-	/** Puts a stone floor under the test area, at height 1. */
-	private static void floor(GameTestHelper helper) {
-		for (int x = 0; x < 8; x++) {
-			for (int z = 0; z < 8; z++) {
-				helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
-			}
-		}
-	}
-
 	/** The ticks a player holding item needs to break block, by the game's own mining progress per tick. */
 	private static int ticksToBreak(GameTestHelper helper, ServerPlayer player, Item item, Block block) {
 		helper.setBlock(WORK, block);
@@ -579,32 +537,7 @@ public class RubyGearServerGameTest {
 		return uses;
 	}
 
-	private static int totalLevels(ItemEnchantments enchantments) {
-		int total = 0;
-
-		for (Holder<Enchantment> enchantment : enchantments.keySet()) {
-			total += enchantments.getLevel(enchantment);
-		}
-
-		return total;
-	}
-
 	private static int compare(Item a, Item b) {
 		return BuiltInRegistries.ITEM.getKey(a).compareTo(BuiltInRegistries.ITEM.getKey(b));
-	}
-
-	private static String name(Item item) {
-		return new ItemStack(item).getHoverName().getString();
-	}
-
-	@SuppressWarnings("unchecked")
-	private static <K, V> Map<K, V> pairs(Object... keysAndValues) {
-		Map<K, V> map = new LinkedHashMap<>();
-
-		for (int i = 0; i < keysAndValues.length; i += 2) {
-			map.put((K) keysAndValues[i], (V) keysAndValues[i + 1]);
-		}
-
-		return map;
 	}
 }

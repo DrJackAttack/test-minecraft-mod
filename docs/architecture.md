@@ -1,15 +1,15 @@
 # Ruby Gear — Architecture Document
 
 > **Note:** This document describes the as-built system after epics 3WAQqIv (playing on the shared server),
-> OvQhTkN (ruby sword and tools), VTPmirY (ruby ore and rubies) and x1PxazV (walking skeleton). Run
+> OvQhTkN (ruby sword and tools), 8eYMuov (ruby armor), VTPmirY (ruby ore and rubies) and x1PxazV (walking skeleton). Run
 > `/peak-workflow:refresh-docs` after completing further epics.
 
 ---
 
 ## 1. System Overview
 
-Ruby Gear is a Minecraft: Java Edition mod that adds ruby ore, a ruby gem, a ruby sword, and ruby
-tools. The owner and their friends use it in single-player worlds and on a shared multiplayer server.
+Ruby Gear is a Minecraft: Java Edition mod that adds ruby ore, a ruby gem, a ruby sword, ruby
+tools, and ruby armor. The owner and their friends use it in single-player worlds and on a shared multiplayer server.
 It ships as one `.jar` file that Fabric Loader loads into the game on every player's computer and on
 the server.
 
@@ -42,10 +42,11 @@ guides (for example `worldgen/feature`, not `configured_feature`); copy from the
 | Folder | Holds |
 |---|---|
 | `data/rubygear/loot_table/blocks/` | What each ore drops: itself with Silk Touch, otherwise one Ruby with Fortune's `ore_drops` bonus (copied from diamond ore) |
-| `data/rubygear/recipe/` | Smelting and blasting each ore into a Ruby; crafting the five pieces of ruby gear (diamond's shapes, rubies for diamonds) |
+| `data/rubygear/recipe/` | Smelting and blasting each ore into a Ruby; crafting the nine pieces of ruby gear, five tools and four armor pieces (diamond's shapes, rubies for diamonds) |
 | `data/rubygear/advancement/recipes/` | Unlocks each ruby gear recipe in the recipe book when the player first holds a Ruby (copied from the diamond gear's) |
-| `data/rubygear/tags/item/ruby_tool_materials.json` | The items that craft and repair ruby gear: the Ruby |
-| `data/minecraft/tags/item/` | `swords`, `pickaxes`, `axes`, `shovels`, `hoes`: each ruby item in its kind's tag, so the game's enchanting and tool rules apply |
+| `data/rubygear/tags/item/ruby_tool_materials.json` | The items that craft and repair the ruby sword and tools: the Ruby |
+| `data/minecraft/tags/item/` | `swords`, `pickaxes`, `axes`, `shovels`, `hoes`, `head_armor`, `chest_armor`, `leg_armor`, `foot_armor`: each ruby item in its kind's tag, so the game's enchanting, tool, and trim rules apply |
+| `data/rubygear/tags/item/repairs_ruby_armor.json` | The items that repair ruby armor: the Ruby |
 | `data/rubygear/worldgen/feature/ore_ruby.json` | One ore vein: size 8, the stone version in stone and the deepslate version in deepslate (diamond's targets) |
 | `data/rubygear/worldgen/placed_feature/ore_ruby.json` | 6 veins per chunk, starting at heights −144 to 13 (trapezoid). A vein reaches at most 1 block above its start, so no ruby ore is at height 16 or above |
 | `data/minecraft/tags/block/` | `mineable/pickaxe` and `needs_diamond_tool`: without a diamond pickaxe or better, the ore breaks and drops nothing |
@@ -67,6 +68,7 @@ them: changing one loses that block or item from every world.
 | `rubygear:deepslate_ruby_ore` | Deepslate Ruby Ore, a block and its item | `registry/RubyBlocks`, `registry/RubyItems` |
 | `rubygear:ore_ruby` | The placed ore feature added to every Overworld biome | `registry/RubyWorldGen` |
 | `rubygear:ruby_sword`, `ruby_pickaxe`, `ruby_axe`, `ruby_shovel`, `ruby_hoe` | Ruby gear | `registry/RubyItems` |
+| `rubygear:ruby_helmet`, `ruby_chestplate`, `ruby_leggings`, `ruby_boots` | Ruby armor | `registry/RubyItems` |
 
 | Fabric API feature | Used for |
 |---|---|
@@ -110,6 +112,19 @@ diamond's durability (1561); repaired with `#rubygear:ruby_tool_materials`. Each
 item's own damage and speed baselines (sword 3/−2.4, pickaxe 1/−2.8, axe 5/−3, shovel 1.5/−3, hoe −4/0).
 The items are not fire resistant, so they burn in lava like the Ruby.
 
+### Ruby armor
+
+`RubyItems.RUBY_ARMOR_MATERIAL` is one `ArmorMaterial` built from the game's own values: netherite's defense
+(helmet 3, chestplate 8, leggings 6, boots 3), toughness (3) and knockback resistance (0.1); gold's
+enchantability (25); diamond's durability factor (33); diamond's equip sound; repaired with
+`#rubygear:repairs_ruby_armor`. The items are not fire resistant.
+
+The worn look is the equipment asset `assets/rubygear/equipment/ruby.json`, with textures under
+`textures/entity/equipment/` for adults (`humanoid`, `humanoid_leggings`) and babies (`humanoid_baby`). Each
+item model in `assets/rubygear/items/` picks a trimmed model by the trim's material; the trim layer itself
+is the game's own. Ruby armor is in the game's four armor tags, which already feed its trim and enchantment
+tags.
+
 ### Missing-mod check
 
 `ModPresenceCheck` asks each joining game a question during login. `RubyGearClient` answers it. A game
@@ -146,13 +161,18 @@ Every test drives a running Minecraft and cites the requirement it checks.
 - Test classes load in runs without Ruby Gear too, so no static field in `src/gametest` may use the mod's
   classes.
 - **By hand, with two windows:** `./gradlew runServer`, `./gradlew runClient`, and `./gradlew runSecondClient`
-  (player `Friend`, folder `run/second`); see `tests/manual/TOR-04-P71Nw1n.md`.
+  (player `Friend`, folder `run/second`). Requirements that a person judges (`operator-observed`) have their
+  checklists in `tests/manual/`: `TOR-02-KfFaNDK.md`, `TOR-04-P71Nw1n.md` (two windows), and `TOR-05-F31gzCt.md`.
 
 - New test classes are listed in `src/gametest/resources/fabric.mod.json`.
 - `TestPlayer` joins a server test as a real survival `ServerPlayer` over an in-memory connection, so menus
   (crafting table, enchanting table, anvil), item pickup, recipe unlocks and attack recharge work as for a
   real player. Fabric's `FakePlayer` opens no menus and does not tick; the ore tests still use it for
   block breaking.
+- Server tests share `TestArea` (the stone floor and the 1,000-fold enchanting). Client tests share
+  `InventoryView` (items, textures and tooltips in the inventory) and `WornLooks`, which has the player put
+  armor on, looks at them from the front, and counts the screenshot's pixels by hue: ruby, emerald, and the
+  missing-texture magenta.
 - `TestRun.current()` says which of these runs a client test is in; a test returns at once in a run it
   is not for.
 - `InstalledServer` starts a dedicated server in its own process, open only to this computer, and always

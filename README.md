@@ -1,7 +1,8 @@
 # Ruby Gear
 
-A Minecraft: Java Edition mod that adds rubies and a set of ruby weapons and tools. Ruby gear hits as hard
-and mines as fast as netherite, and you find its material by digging deep, not by raiding the Nether.
+A Minecraft: Java Edition mod that adds rubies and a set of ruby weapons, tools, and armor. Ruby gear hits as
+hard, mines as fast, and protects as well as netherite, and you find its material by digging deep, not by
+raiding the Nether.
 
 **Version 0.1.0 (beta)** · Minecraft 26.4 · Fabric
 
@@ -10,10 +11,11 @@ and mines as fast as netherite, and you find its material by digging deep, not b
 - **Ruby ore and deepslate ruby ore**, deep underground in the Overworld
 - **Rubies**, mined with a diamond pickaxe or better, or smelted from the ore
 - **Ruby Sword, Pickaxe, Axe, Shovel, and Hoe**, crafted like their diamond versions
+- **Ruby Helmet, Chestplate, Leggings, and Boots**, with netherite's protection, that take armor trims
 - Works alone and on a shared server
 - Safe to add to a world you already have: ore appears only in areas nobody has explored yet
 
-Ruby armor is planned and is not in this version.
+A light given off by a full ruby suit is planned and is not in this version.
 
 ## Requirements
 

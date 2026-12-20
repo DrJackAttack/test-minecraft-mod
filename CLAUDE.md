@@ -2,8 +2,8 @@
 
 ## Project Overview
 
-Ruby Gear is a Minecraft: Java Edition mod that adds ruby ore, a ruby gem, a ruby sword, and ruby
-tools. It is for the owner and their friends, who play in single-player worlds and on a shared
+Ruby Gear is a Minecraft: Java Edition mod that adds ruby ore, a ruby gem, a ruby sword, ruby
+tools, and ruby armor. It is for the owner and their friends, who play in single-player worlds and on a shared
 multiplayer server. It extends the base game's gear with a new material to find, mine, and craft.
 
 ## Tech Stack

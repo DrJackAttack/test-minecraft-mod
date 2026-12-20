@@ -1,5 +1,9 @@
 package io.github.drjackattack.rubygear.test;
 
+import static io.github.drjackattack.rubygear.test.InventoryView.slotCenterInWindow;
+import static io.github.drjackattack.rubygear.test.InventoryView.slotOf;
+import static io.github.drjackattack.rubygear.test.InventoryView.tooltipLine;
+
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -8,11 +12,8 @@ import java.util.Map;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -25,10 +26,6 @@ import io.github.drjackattack.rubygear.registry.RubyItems;
  */
 // Cites TOR-03-JwNxaWV
 public class RubyGearAttackDamageClientGameTest implements FabricClientGameTest {
-	/** The survival inventory's size and its slot positions, from the game's own inventory screen layout. */
-	private static final int IMAGE_WIDTH = 176;
-	private static final int IMAGE_HEIGHT = 166;
-
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		if (TestRun.current() != TestRun.DEVELOPMENT) {
@@ -67,7 +64,8 @@ public class RubyGearAttackDamageClientGameTest implements FabricClientGameTest 
 				context.waitTicks(2);
 				String path = BuiltInRegistries.ITEM.getKey(item).getPath();
 				context.takeScreenshot("tooltip-" + path);
-				shown.put(item, context.computeOnClient(client -> attackDamageLine(client, slot)));
+				shown.put(item, context.computeOnClient(
+						client -> tooltipLine(client, slot, "attribute.name.attack_damage")));
 			}
 
 			for (Map.Entry<Item, Item> pair : pairs.entrySet()) {
@@ -81,41 +79,5 @@ public class RubyGearAttackDamageClientGameTest implements FabricClientGameTest 
 
 			context.setScreen(() -> null);
 		}
-	}
-
-	private static int slotOf(Minecraft client, Item item) {
-		for (int i = 0; i < 36; i++) {
-			if (client.player.getInventory().getItem(i).is(item)) {
-				return i;
-			}
-		}
-
-		throw new AssertionError("The inventory holds no " + BuiltInRegistries.ITEM.getKey(item));
-	}
-
-	/** The centre of an inventory slot on the open inventory screen, in window pixels. */
-	private static double[] slotCenterInWindow(Minecraft client, int slot) {
-		int left = (client.getWindow().getGuiScaledWidth() - IMAGE_WIDTH) / 2;
-		int top = (client.getWindow().getGuiScaledHeight() - IMAGE_HEIGHT) / 2;
-		int x = 8 + (slot % 9) * 18 + 8;
-		int y = slot < 9 ? 142 + 8 : 84 + (slot / 9 - 1) * 18 + 8;
-		double scale = client.getWindow().getGuiScale();
-		return new double[] {(left + x) * scale, (top + y) * scale};
-	}
-
-	/** The attack damage line of the tooltip the screen builds for the item in that slot. */
-	private static String attackDamageLine(Minecraft client, int slot) {
-		ItemStack stack = client.player.getInventory().getItem(slot);
-		String attackDamage = Component.translatable("attribute.name.attack_damage").getString();
-
-		for (Component line : Screen.getTooltipFromItem(client, stack)) {
-			String text = line.getString();
-
-			if (text.contains(attackDamage)) {
-				return text.strip();
-			}
-		}
-
-		return "";
 	}
 }
