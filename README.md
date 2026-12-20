@@ -1,41 +1,74 @@
 # Ruby Gear
 
-> A Minecraft: Java Edition mod that adds ruby ore, a ruby gem, a ruby sword, and ruby tools.
+A Minecraft: Java Edition mod that adds rubies and a set of ruby weapons and tools. Ruby gear hits as hard
+and mines as fast as netherite, and you find its material by digging deep, not by raiding the Nether.
 
-**Status:** in development. The mod loads in the game and on a server, but adds no items or blocks yet.
-There is no release to download; build the `.jar` from source as shown below.
+**Version 0.1.0 (beta)** · Minecraft 26.4 · Fabric
 
-## Install
+## Features
 
-1. Install [Fabric](https://fabricmc.net/use/) for Minecraft 26.4.
-2. Put [Fabric API](https://modrinth.com/mod/fabric-api) and the Ruby Gear `.jar` in your `mods` folder.
+- **Ruby ore and deepslate ruby ore**, deep underground in the Overworld
+- **Rubies**, mined with a diamond pickaxe or better, or smelted from the ore
+- **Ruby Sword, Pickaxe, Axe, Shovel, and Hoe**, crafted like their diamond versions
+- Works alone and on a shared server
+- Safe to add to a world you already have: ore appears only in areas nobody has explored yet
 
-To play together, every player and the server need the same files. A player without Ruby Gear is
-turned away with a message that says to install it.
+Ruby armor is planned and is not in this version.
 
-## Quick Start
+## Requirements
 
-Needs JDK 25. Gradle finds it even when the default `java` is an older version.
+| | Needed |
+|---|---|
+| Minecraft: Java Edition | 26.4 (Bedrock Edition will not work) |
+| [Fabric Loader](https://fabricmc.net/use/) | 0.20.1 or newer |
+| [Fabric API](https://modrinth.com/mod/fabric-api) | A build for 26.4 (tested with 0.169.4+26.4) |
+| Java, for a server only | 25 or newer (the Minecraft Launcher brings its own for playing) |
+
+## Installation
+
+1. Install Fabric Loader for Minecraft 26.4.
+2. Put the Fabric API `.jar` and `rubygear-0.1.0.jar` in your `mods` folder.
+3. Start the Fabric profile in the Minecraft Launcher.
+
+There is no download page yet: get `rubygear-0.1.0.jar` from the person who invited you, or
+[build it](#building-from-source).
+
+**Step-by-step instructions:** [Installing Ruby Gear](docs/installing.md) covers Windows, macOS, Linux,
+running a server, updating, and fixing problems.
+
+**In the game:** the [Player Guide](docs/playing.md) has where to find rubies, the recipes, and the stats.
+
+> **Back up any world you care about before adding a mod.** This is a beta. Opening a world
+> without Ruby Gear again can lose its ruby items and ore blocks for good.
+
+## Reporting bugs
+
+[Open an issue](https://github.com/DrJackAttack/test-minecraft-mod/issues) (you need a GitHub account), or
+tell the person who invited you. See [what to include](docs/installing.md#reporting-a-problem).
+
+## Building from source
+
+Needs JDK 25 and [Git LFS](https://git-lfs.com). Gradle finds JDK 25 even when the default `java` is an older
+version.
 
 ```bash
-./gradlew build       # Build the .jar in build/libs/, check the style, and run the server game tests
-./gradlew runClient   # Start the game with the mod
-./gradlew runServer   # Start a server with the mod (accept the Minecraft EULA in run/eula.txt first)
+git lfs install
+git clone https://github.com/DrJackAttack/test-minecraft-mod.git
+cd test-minecraft-mod
+./gradlew build       # Builds build/libs/rubygear-0.1.0.jar, checks the style, runs the server game tests
+./gradlew runClient   # Starts the game with the mod
+./gradlew runServer   # Starts a server with the mod (accept the Minecraft EULA in run/eula.txt first)
 ```
 
 In PowerShell, write `.\gradlew` in place of `./gradlew`.
 
-## Documentation
+## Project documentation
 
-- [Architecture](docs/architecture.md)
-- [Design Notes](docs/design-notes.md)
-- [Requirements](docs/requirements/) — TOR requirements baseline
-- Implementation Plan (`docs/implementation-plan/`) — created by `/peak-workflow:plan-project`; run
-  `/peak-workflow:status` for the dashboard
-
-## Development
-
-See [CLAUDE.md](CLAUDE.md) for the project's development workflow conventions.
+- [Changelog](CHANGELOG.md)
+- [Architecture](docs/architecture.md) and [Design Notes](docs/design-notes.md)
+- [Requirements](docs/requirements/) (TOR requirements baseline) and the implementation plan in
+  `docs/implementation-plan/`
+- [CLAUDE.md](CLAUDE.md): development workflow conventions
 
 ## License
 

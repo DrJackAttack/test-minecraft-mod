@@ -34,3 +34,4 @@ This project adheres to [Semantic Versioning](https://semver.org/).
   a netherite pickaxe does. It takes enchantments as well as gold, lasts as long as diamond, is repaired with
   rubies on an anvil, and burns in lava.
 - Ruby gear has English names, its own textures, and places in the creative menu next to the diamond gear.
+- An installation guide for players and server owners, and a player guide.
