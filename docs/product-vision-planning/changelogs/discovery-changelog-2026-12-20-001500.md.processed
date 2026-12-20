@@ -1,0 +1,53 @@
+# Discovery Changelog
+
+**Date:** 2026-12-19
+**Mode:** Brownfield (post-MVP ideation)
+**Previous Version:** 1.0
+
+## What Changed
+
+| Document | Section | Change Type | Summary |
+|----------|---------|-------------|---------|
+| product-vision.md | 4. Vision Statement | Added | Ruby armor and the full suit's light |
+| product-vision.md | 5. Goals & Success Criteria | Added | G8 (the full suit lights the player's way); ruby armor added to G2 and G5. The sword and tools goals are unchanged |
+| product-vision.md | 6. MVP Scope Summary | Added | Ruby armor (promoted from backlog) and the full suit's light |
+| product-vision.md | 7. Out of Scope for MVP | Added | Limits of the new scope: no single-piece powers, no off switch, no light from armor stands or mobs, no ruby trim material |
+| product-vision.md | 8. Key Business Scenarios | Added | Scenario 7: Lighting the way with ruby armor |
+| product-vision.md | 8. Key Business Scenarios | Modified | Wording only: Scenario 2 says "ruby sword and tools" in place of "ruby set", to keep it apart from the armor suit |
+| product-vision.md | 9. Design Direction | Added | Armor outlines and names; the armor itself has no shine |
+| product-vision.md | 10. Data Strategy | Added | The full suit's light is never kept in the world; the mod keeps it with the player while the suit is worn |
+| product-vision.md | 11. Backlog / Future Vision | Added | An off switch for the light, and ruby as a trim material |
+| concept-of-operations.md | 1. Purpose & Scope | Added | Ruby armor is covered |
+| concept-of-operations.md | 3. Proposed System | Added | Ruby armor, the full suit's light, and the smithing table |
+| concept-of-operations.md | 4. User Roles & Profiles | Added | The player's question about making the armor light up |
+| concept-of-operations.md | 5. Scenario 2 | Modified | Wording only: the outcome says "the ruby sword and all four tools" in place of "a full ruby set" |
+| concept-of-operations.md | 5. Scenario 4 | Added | Step 7: another player sees the ruby armor and its light |
+| concept-of-operations.md | 5. Scenario 7 | Added | Lighting the Way with Ruby Armor, 12 steps |
+| concept-of-operations.md | 7. Functional Summary | Added | Ruby armor table |
+| concept-of-operations.md | 8. Operational Constraints & Assumptions | Added | The light leaves nothing behind; the 24-ruby cost is assumed to balance it |
+| concept-of-operations.md | 9. Glossary | Added | Armor trim, Full ruby suit, Light level, Ruby armor, Smithing table. "Ruby gear" still means the sword and tools only |
+
+## New Capabilities Identified
+
+- **Ruby armor:** a helmet, chestplate, leggings, and boots crafted from 24 rubies in all. They match netherite
+  in protection, enchant better, last about as long as diamond, are repaired with rubies, accept armor trims,
+  and burn up in lava.
+- **The full suit's light:** while a player wears all four pieces, they give off light level 15, fading with distance.
+  The light moves with them, works underwater, keeps away hostile mobs that need darkness, and leaves nothing
+  behind in the world.
+- **Ruby armor on the shared server:** other players see the armor and its light.
+
+## Priority Signal
+
+1. The planned shared-server epic (3WAQqIv) comes first.
+2. Ruby armor comes next, then the full suit's light, which depends on the armor.
+
+The owner asked for light brighter than 10 candles. Light level 15, the game's brightest, is the agreed measure.
+
+## Deferred Items
+
+- A way to turn the full suit's light off while wearing it
+- Powers for single pieces of ruby armor
+- Light from ruby armor on armor stands or mobs
+- Ruby as a material for armor trims
+- A shine on the armor itself

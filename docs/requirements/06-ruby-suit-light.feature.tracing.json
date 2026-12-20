@@ -1,0 +1,203 @@
+{
+  "feature_id": "06",
+  "feature_file": "06-ruby-suit-light.feature.md",
+  "generator": "haiku-sub-agent via /peak-workflow:capture-requirements",
+  "requirements": [
+    {
+      "id": "TOR-06-ilDRbKl",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "A player wearing all four ruby armor pieces gives off light level 15, as bright as glowstone and fading with distance the same way (G8)."
+          },
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "The full suit lights the area around the wearer at the game's brightest level (G8)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S7",
+            "step": 5,
+            "paraphrase": "With the fourth piece on, the area around the player lights up as if glowstone were there, brightest at the player and fading with distance."
+          }
+        ]
+      },
+      "rationale": "Light level 15 is the measure the owner agreed for 'brighter than 10 candles'. The owner approved the 1-second limit at the grouping review."
+    },
+    {
+      "id": "TOR-06-jZgZajQ",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "With any ruby armor piece missing, the suit gives no light at all."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S7",
+            "step": 4,
+            "paraphrase": "Wearing only three ruby armor pieces in a dark cave, the cave stays dark."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-06-PSKCpRm",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "The suit's light moves with the player and leaves nothing behind in the world."
+          },
+          {
+            "section": "§10 — Data Strategy",
+            "paraphrase": "The suit's light is never kept in the world and exists only while the suit is worn, so it can follow the player."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S7",
+            "step": 6,
+            "paraphrase": "As the player walks through a cave, the light goes with them and the places they leave go dark again."
+          }
+        ]
+      },
+      "rationale": "The owner approved the 1-second limit at the grouping review."
+    },
+    {
+      "id": "TOR-06-6eyylCD",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "With any piece of ruby armor missing, the suit gives no light."
+          },
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "The light depends on the player wearing all four pieces at once (G8)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S7",
+            "step": 9,
+            "paraphrase": "When the player takes off a ruby armor piece, the light around them goes out."
+          }
+        ]
+      },
+      "rationale": "The owner approved the 1-second limit at the grouping review."
+    },
+    {
+      "id": "TOR-06-ROFrTkD",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "The suit's light keeps working when the player is underwater."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S7",
+            "step": 8,
+            "paraphrase": "When the player wades into deep water, the light stays on."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-06-9ke6PXw",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "Hostile mobs that need darkness do not appear in the area the suit lights, just as with any other light."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S7",
+            "step": 7,
+            "paraphrase": "A player who stays in one place in the lit area is not visited by mobs that need darkness."
+          }
+        ]
+      },
+      "rationale": "The check uses a spawner because Minecraft never spawns wild mobs within 24 blocks of a player, farther than the suit's light reaches. A check without a spawner would pass even with no light."
+    },
+    {
+      "id": "TOR-06-0bM0GDG",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "The suit's light leaves nothing behind in the world."
+          },
+          {
+            "section": "§10 — Data Strategy",
+            "paraphrase": "The suit's light is never kept in the world, so ending it, whether by taking off a piece or leaving, leaves no trace."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "§8",
+            "step": null,
+            "paraphrase": "The suit's light must leave nothing behind when it goes out, including when the player dies, changes dimension, or leaves."
+          },
+          {
+            "scenario": "S7",
+            "step": 6,
+            "paraphrase": "Places the player has walked away from go dark again, so the light leaves no lasting change behind."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-06-7T1Pznc",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "The suit's light leaves nothing behind in the world, even when the server does not stop cleanly."
+          },
+          {
+            "section": "§10 — Data Strategy",
+            "paraphrase": "The suit's light is never kept in the world, so a server crash cannot leave it behind in the saved world."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "§8",
+            "step": null,
+            "paraphrase": "The suit's light is gone after a crash, so no light is left in the world once the server restarts."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-06-pI2j2hg",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "Other players on the shared server see the suit's light too."
+          },
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Players on the shared server see each other's ruby gear and armor, including the light it gives (G5)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S4",
+            "step": 7,
+            "paraphrase": "A player on the shared server sees the light around another player who wears the ruby armor."
+          }
+        ]
+      }
+    }
+  ],
+  "coverage_gaps": []
+}
