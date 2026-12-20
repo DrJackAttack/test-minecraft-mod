@@ -61,3 +61,4 @@ jobs:
             build/run/*/logs/
             build/run/*/screenshots/
             build/run/*/server-output.log
+            build/run/*/game-output.log

@@ -46,7 +46,8 @@ final class InstalledServer implements AutoCloseable {
 
 	/** Starts the server with a new, flat world and waits until it has finished starting. */
 	static InstalledServer start(ClientGameTestContext context) {
-		return startWithNewWorld(context, Map.of());
+		// Without villages: their houses and villagers would stand, by chance, where the tests put things.
+		return startWithNewWorld(context, Map.of("generate-structures", "false"));
 	}
 
 	/** Starts the server with a new world. The properties are added to, or replace, the ones every server here has. */

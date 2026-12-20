@@ -1,7 +1,8 @@
 # Ruby Gear — Architecture Document
 
-> **Note:** This document describes the as-built system after epics OvQhTkN (ruby sword and tools),
-> VTPmirY (ruby ore and rubies) and x1PxazV (walking skeleton). Run `/peak-workflow:refresh-docs` after completing further epics.
+> **Note:** This document describes the as-built system after epics 3WAQqIv (playing on the shared server),
+> OvQhTkN (ruby sword and tools), VTPmirY (ruby ore and rubies) and x1PxazV (walking skeleton). Run
+> `/peak-workflow:refresh-docs` after completing further epics.
 
 ---
 
@@ -126,6 +127,26 @@ Every test drives a running Minecraft and cites the requirement it checks.
 | `./gradlew build` | A server test (`@GameTest` method) on a development server | Blocks, items, and rules in the world |
 | `./gradlew runClientGameTest` | A client test (`FabricClientGameTest`) in a development game | Screens, and what a player sees and does |
 | `./gradlew runInstalledGameTests` | The client tests that need it, in a game with the built `.jar` in its `mods` folder | Installing, and playing on a separate server |
+
+`runInstalledGameTests` is made of four runs, each with its own game and server folders under `build/run/`:
+
+| Task | Plays |
+|---|---|
+| `runInstalledClientGameTest` | Alone and on a server: installing, damage against single-player, restart and rejoin |
+| `runMissingModClientGameTest` | Joining a server from a game without Ruby Gear |
+| `runTwoPlayersClientGameTest` | Two games on one server |
+| `runExistingWorldClientGameTest` | Adding the mod to a saved world made without it |
+
+- **Two players:** the first game starts the friend's game itself (`SecondGame`), with its own folder, mods,
+  and player name; its output is in `build/run/friendClient/game-output.log`. The two keep in step through
+  small files (`Signals`). What a player sees or gets still comes only from the server.
+- **A world without Ruby Gear:** kept in `src/gametest/resources/existing-world/` (its `README.md` says how
+  it was made; `./gradlew makeExistingWorld` makes it anew). The test compares saved chunks block by block,
+  reading the world's files (`SavedWorld`).
+- Test classes load in runs without Ruby Gear too, so no static field in `src/gametest` may use the mod's
+  classes.
+- **By hand, with two windows:** `./gradlew runServer`, `./gradlew runClient`, and `./gradlew runSecondClient`
+  (player `Friend`, folder `run/second`); see `tests/manual/TOR-04-P71Nw1n.md`.
 
 - New test classes are listed in `src/gametest/resources/fabric.mod.json`.
 - `TestPlayer` joins a server test as a real survival `ServerPlayer` over an in-memory connection, so menus
