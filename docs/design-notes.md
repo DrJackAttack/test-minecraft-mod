@@ -219,10 +219,41 @@ counting screenshot pixels by hue against a white wall.
 **Rationale:** The values follow the game if it changes them. The game keeps tool and armor repair in separate
 tags too. A worn texture has no single state to ask for, so the picture is the evidence that it shows.
 
+## 24. The Suit's Light Is a Layer Added When Light Is Read
+
+**Decision:** The full ruby suit's light is kept only in memory, computed per wearer by the game's own spreading
+rules, and added by a mixin where light is read (`LightEngine.getLightValue`). The server and each player's game
+compute it by themselves. No light block is placed and nothing is written into the engine's light data.
+
+**Rationale:** The epic named two candidates. Invisible light blocks change the world: a killed server can leave
+them behind, and water and plants need special care. Writing into the light engine changes no blocks, but light
+data is saved with the chunks, so the suit's light would have to be kept out of the save or cleared on load.
+Adding it at read time has neither problem, and because light from several sources is always the highest of
+them, it equals a real glowstone's. The trial came first: the underwater case (TOR-06-ROFrTkD) and the killed
+server (TOR-06-7T1Pznc) both passed.
+
+Choices the requirements do not dictate:
+
+1. **Blocks do not react to the suit's light.** Glowstone's light melts ice and snow, grows saplings and spreads
+   grass; a suit that did so would leave changes behind (TOR-06-0bM0GDG). So `randomTick` and `canSurvive` do
+   not see it. Side effect: crops do not grow by it. (26.4's mushrooms have no light check for staying put.)
+2. **Spectators and dead players give no light**, so a corpse with `keep_inventory` does not shine.
+3. **The light is at the wearer's block position**, the one F3 shows, and spreads as from a glowstone there,
+   whatever block they stand in (slab, water, soul sand).
+4. **Known limit:** a mod that replaces the game's renderer and reads raw light data may not draw the light.
+
+**For each new Minecraft version:** re-check both mixins. Confirm that everything that should see the light still
+reads it through `getLightValue`, that saving and light packets still do not, and that light still spreads by the
+rules `SuitLight` copies from `BlockLightEngine`.
+
 ---
 
 ## Known Issues and Deferred Work
 
+- **The suit's light is not checked by a person.** It is checked by game tests and their screenshots, not in
+  `./gradlew runClient`.
+- **Three games and a server at once need memory.** The three-player run passed locally; it is unproven on
+  GitHub's runner.
 - **GitHub Actions has not run yet.** It first runs when a pull request is opened. After its first
   successful run, make its checks required on `main` and `develop`.
 - **Disconnect message can show as "Disconnected".** Minecraft's client sometimes shows its generic

@@ -12,6 +12,8 @@ import io.github.drjackattack.rubygear.network.ModPresenceCheck;
 public class RubyGearClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		SuitLightView.register();
+
 		// Any answer tells the server that this game has Ruby Gear.
 		ClientLoginNetworking.registerGlobalReceiver(ModPresenceCheck.CHANNEL,
 				(client, listener, buf, callbacks) -> CompletableFuture.completedFuture(FriendlyByteBufs.empty()));

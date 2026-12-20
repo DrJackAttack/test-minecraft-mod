@@ -19,6 +19,9 @@
 			"io.github.drjackattack.rubygear.client.RubyGearClient"
 		]
 	},
+	"mixins": [
+		"rubygear.mixins.json"
+	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.4",

@@ -46,8 +46,8 @@ public class TwoPlayersClientGameTest implements FabricClientGameTest {
 			server.run(context, "gamerule advance_time false");
 			server.run(context, "time set day");
 
-			try (SecondGame friend = SecondGame.start(context, Path.of(System.getProperty("rubygear.test.friendDir")),
-					FRIEND, server.address())) {
+			try (SecondGame friend = SecondGame.start(context, TestRun.FRIEND,
+					Path.of(System.getProperty("rubygear.test.friendDir")), FRIEND, server.address())) {
 				server.join(context);
 				friend.await(context, "joined");
 				server.run(context, "list", "2 of a max of");

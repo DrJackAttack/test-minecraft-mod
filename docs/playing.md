@@ -51,6 +51,16 @@ The helmet takes 5 rubies, the chestplate 8, the leggings 7, and the boots 4: 24
 - **Decorate** it with any armor trim at a smithing table, like the game's own armor.
 - **It burns.** Unlike netherite, ruby armor is destroyed by fire and lava.
 
+### The full suit's light
+
+Wear all four pieces and you give off light level 15, which fades with distance like glowstone's.
+
+- It moves with you, works underwater, and other players see it.
+- Monsters that need darkness, zombies from a spawner too, do not appear where it shines.
+- It goes out when you take any piece off. There is no other way to turn it off.
+- It leaves nothing behind: it does not melt ice or snow, grow plants or crops, or spread grass.
+- Three pieces give no light, and neither does a player in spectator mode or one who has died.
+
 ## Stats
 
 | Item | Attack damage | Attacks per second |

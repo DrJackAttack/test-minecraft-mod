@@ -12,10 +12,10 @@ raiding the Nether.
 - **Rubies**, mined with a diamond pickaxe or better, or smelted from the ore
 - **Ruby Sword, Pickaxe, Axe, Shovel, and Hoe**, crafted like their diamond versions
 - **Ruby Helmet, Chestplate, Leggings, and Boots**, with netherite's protection, that take armor trims
+- **A full ruby suit gives off light**, as bright as glowstone, that goes where you go, works underwater,
+  and keeps monsters from appearing nearby
 - Works alone and on a shared server
 - Safe to add to a world you already have: ore appears only in areas nobody has explored yet
-
-A light given off by a full ruby suit is planned and is not in this version.
 
 ## Requirements
 

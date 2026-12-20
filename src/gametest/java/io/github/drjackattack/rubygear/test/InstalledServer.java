@@ -242,6 +242,19 @@ final class InstalledServer implements AutoCloseable {
 		StartupChecks.check(log().text().contains("Saving worlds"), "The server did not save its world. See " + dir);
 	}
 
+	/** Ends the server's process at once, as a crash or a power cut would: it saves nothing more. */
+	void kill(ClientGameTestContext context) {
+		process.destroyForcibly();
+		long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(STOP_TIMEOUT_SECONDS);
+
+		while (process.isAlive()) {
+			StartupChecks.check(System.nanoTime() < deadline, "The server's process did not end. See " + dir);
+			context.waitTicks(4);
+		}
+
+		StartupChecks.check(!log().text().contains("Saving worlds"), "The server stopped as usual. See " + dir);
+	}
+
 	/** Ends the server, if it still runs. */
 	@Override
 	public void close() {

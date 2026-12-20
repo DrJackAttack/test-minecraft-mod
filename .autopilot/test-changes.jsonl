@@ -5,3 +5,8 @@
 {"path":"src/gametest/resources/fabric.mod.json","reason":"lists the new armor test classes so they run"}
 {"path":"src/gametest/java/io/github/drjackattack/rubygear/test/TwoPlayersClientGameTest.java","reason":"adds a step where the first player wears each ruby armor piece for the friend to see (TOR-05-F31gzCt); existing steps are unchanged"}
 {"path":"src/gametest/java/io/github/drjackattack/rubygear/test/FriendClientGameTest.java","reason":"adds checks that the friend sees each worn ruby armor piece with its texture (TOR-05-F31gzCt); existing checks are unchanged"}
+{"path":"src/gametest/java/io/github/drjackattack/rubygear/test/InstalledServer.java","reason":"adds kill, which the crash case (TOR-06-7T1Pznc) needs to stop a server without warning; existing behaviour is unchanged"}
+{"path":"src/gametest/java/io/github/drjackattack/rubygear/test/SecondGame.java","reason":"start takes which run the other game plays, so that the three-player check (TOR-06-pI2j2hg) can start two more games; the existing caller passes the friend run as before"}
+{"path":"src/gametest/java/io/github/drjackattack/rubygear/test/TwoPlayersClientGameTest.java","reason":"passes the friend run to SecondGame.start, which now takes it; its checks are unchanged"}
+{"path":"src/gametest/java/io/github/drjackattack/rubygear/test/TestRun.java","reason":"adds the two runs of the three-player check (TOR-06-pI2j2hg); existing runs are unchanged"}
+{"path":"src/gametest/resources/fabric.mod.json","reason":"lists the new suit light test classes so they run"}

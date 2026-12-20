@@ -9,7 +9,8 @@
 			"io.github.drjackattack.rubygear.test.StartupServerGameTest",
 			"io.github.drjackattack.rubygear.test.RubyOreServerGameTest",
 			"io.github.drjackattack.rubygear.test.RubyGearServerGameTest",
-			"io.github.drjackattack.rubygear.test.RubyArmorServerGameTest"
+			"io.github.drjackattack.rubygear.test.RubyArmorServerGameTest",
+			"io.github.drjackattack.rubygear.test.RubySuitLightServerGameTest"
 		],
 		"fabric-client-gametest": [
 			"io.github.drjackattack.rubygear.test.StartupClientGameTest",
@@ -32,7 +33,12 @@
 			"io.github.drjackattack.rubygear.test.RubyArmorProtectionValuesClientGameTest",
 			"io.github.drjackattack.rubygear.test.RubyArmorNamesAndLooksClientGameTest",
 			"io.github.drjackattack.rubygear.test.RubyArmorTrimClientGameTest",
-			"io.github.drjackattack.rubygear.test.RubyArmorCreativeMenuClientGameTest"
+			"io.github.drjackattack.rubygear.test.RubyArmorCreativeMenuClientGameTest",
+			"io.github.drjackattack.rubygear.test.RubySuitLightClientGameTest",
+			"io.github.drjackattack.rubygear.test.SuitLightLeavesNothingClientGameTest",
+			"io.github.drjackattack.rubygear.test.SuitLightAfterCrashClientGameTest",
+			"io.github.drjackattack.rubygear.test.ThreePlayersSuitLightClientGameTest",
+			"io.github.drjackattack.rubygear.test.SuitFriendClientGameTest"
 		]
 	}
 }
