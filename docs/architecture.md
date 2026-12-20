@@ -42,9 +42,9 @@ guides (for example `worldgen/feature`, not `configured_feature`); copy from the
 | Folder | Holds |
 |---|---|
 | `data/rubygear/loot_table/blocks/` | What each ore drops: itself with Silk Touch, otherwise one Ruby with Fortune's `ore_drops` bonus (copied from diamond ore) |
-| `data/rubygear/recipe/` | Smelting and blasting each ore into a Ruby; crafting the five pieces of ruby gear (diamond's shapes, rubies for diamonds) |
+| `data/rubygear/recipe/` | Smelting and blasting each ore into a Ruby; crafting the nine pieces of ruby gear, five tools and four armor pieces (diamond's shapes, rubies for diamonds) |
 | `data/rubygear/advancement/recipes/` | Unlocks each ruby gear recipe in the recipe book when the player first holds a Ruby (copied from the diamond gear's) |
-| `data/rubygear/tags/item/ruby_tool_materials.json` | The items that craft and repair ruby gear: the Ruby |
+| `data/rubygear/tags/item/ruby_tool_materials.json` | The items that repair ruby tools: the Ruby |
 | `data/minecraft/tags/item/` | `swords`, `pickaxes`, `axes`, `shovels`, `hoes`, `head_armor`, `chest_armor`, `leg_armor`, `foot_armor`: each ruby item in its kind's tag, so the game's enchanting, tool, and trim rules apply |
 | `data/rubygear/tags/item/repairs_ruby_armor.json` | The items that repair ruby armor: the Ruby |
 | `data/rubygear/worldgen/feature/ore_ruby.json` | One ore vein: size 8, the stone version in stone and the deepslate version in deepslate (diamond's targets) |
@@ -161,7 +161,8 @@ Every test drives a running Minecraft and cites the requirement it checks.
 - Test classes load in runs without Ruby Gear too, so no static field in `src/gametest` may use the mod's
   classes.
 - **By hand, with two windows:** `./gradlew runServer`, `./gradlew runClient`, and `./gradlew runSecondClient`
-  (player `Friend`, folder `run/second`); see `tests/manual/TOR-04-P71Nw1n.md`.
+  (player `Friend`, folder `run/second`). Requirements that a person judges (`operator-observed`) have their
+  checklists in `tests/manual/`: `TOR-02-KfFaNDK.md`, `TOR-04-P71Nw1n.md` (two windows), and `TOR-05-F31gzCt.md`.
 
 - New test classes are listed in `src/gametest/resources/fabric.mod.json`.
 - `TestPlayer` joins a server test as a real survival `ServerPlayer` over an in-memory connection, so menus
