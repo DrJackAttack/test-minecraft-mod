@@ -4,6 +4,7 @@ implemented: 2026-12-19
 completed: 2026-12-20
 handoff: session-handoffs/epic-1sFsISQ-complete.md
 requirements: TOR-06-ilDRbKl, TOR-06-jZgZajQ, TOR-06-PSKCpRm, TOR-06-6eyylCD, TOR-06-ROFrTkD, TOR-06-9ke6PXw, TOR-06-0bM0GDG, TOR-06-7T1Pznc, TOR-06-pI2j2hg
+reverified: 2026-12-20
 verified:
   TOR-06-ilDRbKl: 7c93321d3df8
   TOR-06-jZgZajQ: 60f56d1e07aa
@@ -14,4 +15,3 @@ verified:
   TOR-06-0bM0GDG: 2a8c955fedb9
   TOR-06-7T1Pznc: a12ed0c3a89e
   TOR-06-pI2j2hg: cf5c440537d7
-unconfirmed-epic: 2026-12-20 the final check: TOR-05-F31gzCt (another player sees each worn armor piece), from the earlier epic 8eYMuov, is still recorded as not observed by a person. To settle it, run `/peak-workflow:wrapup-epic 8eYMuov reverify TOR-05-F31gzCt`.
