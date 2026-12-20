@@ -32,6 +32,9 @@ anyone has a world that uses the mod: the items and blocks in that world would b
   stay as it is.
 - **Start the game with the mod:** `./gradlew runClient`
 - **Start a development server with the mod:** `./gradlew runServer`
+- **Start a second player's game beside `runClient`:** `./gradlew runSecondClient` (player `Friend`)
+- **Remake the tests' world without Ruby Gear** (only for a new Minecraft version):
+  `./gradlew makeExistingWorld`; see `src/gametest/resources/existing-world/README.md`
 - **Tests:** `./gradlew build` runs the server game tests; `./gradlew runClientGameTest` runs the
   client game tests; `./gradlew runInstalledGameTests` plays the built `.jar` in real `mods` folders,
   with a server in a process of its own. Add `--max-workers=3` to run several games side by side.

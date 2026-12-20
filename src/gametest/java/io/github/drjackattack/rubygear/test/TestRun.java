@@ -15,7 +15,15 @@ enum TestRun {
 	/** The built .jar and Fabric API in real mods folders. */
 	INSTALLED("installed"),
 	/** A player's game with Fabric API only, and an installed server. */
-	MISSING_MOD("missing-mod");
+	MISSING_MOD("missing-mod"),
+	/** The first player's game, with the built .jar. It starts an installed server and a friend's game. */
+	TWO_PLAYERS("two-players"),
+	/** A friend's game, with the built .jar. Another game's test starts it: see {@link SecondGame}. */
+	FRIEND("friend"),
+	/** A game and a server with the built .jar, and a world made without it. */
+	EXISTING_WORLD("existing-world"),
+	/** A game and a server with Fabric API only. Not a test: it makes the world for EXISTING_WORLD. */
+	MAKE_EXISTING_WORLD("make-existing-world");
 
 	private final String id;
 

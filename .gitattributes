@@ -2,3 +2,6 @@
 * text=auto eol=lf
 *.bat text eol=crlf
 *.cmd text eol=crlf
+
+# A saved world (see its README.md): every byte as Minecraft wrote it.
+src/gametest/resources/existing-world/world/** binary

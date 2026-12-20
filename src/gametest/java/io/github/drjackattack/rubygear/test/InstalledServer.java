@@ -8,16 +8,20 @@ import java.net.ServerSocket;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Comparator;
-import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Predicate;
-import java.util.stream.Stream;
+import java.util.stream.Collectors;
 
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ConnectScreen;
+import net.minecraft.client.gui.screens.DisconnectedScreen;
+import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.multiplayer.resolver.ServerAddress;
+import net.minecraft.network.chat.Component;
 
 /**
  * A dedicated server in a process of its own, started from Fabric's server launcher with the files in
@@ -25,10 +29,14 @@ import net.minecraft.client.multiplayer.resolver.ServerAddress;
  */
 final class InstalledServer implements AutoCloseable {
 	private static final int START_TIMEOUT_SECONDS = 90;
+	private static final int STOP_TIMEOUT_SECONDS = 90;
+	private static final int COMMAND_TIMEOUT_SECONDS = 60;
+	private static final int JOIN_TIMEOUT_TICKS = 1200;
 
 	private final Path dir;
 	private final Process process;
 	private final String address;
+	private int commandsRun;
 
 	private InstalledServer(Path dir, Process process, String address) {
 		this.dir = dir;
@@ -36,22 +44,57 @@ final class InstalledServer implements AutoCloseable {
 		this.address = address;
 	}
 
-	/** Starts the server with a new world and waits, with the game still running, until it has finished starting. */
+	/** Starts the server with a new, flat world and waits until it has finished starting. */
 	static InstalledServer start(ClientGameTestContext context) {
-		Path dir = Path.of(System.getProperty("rubygear.test.serverDir"));
+		// Without villages: their houses and villagers would stand, by chance, where the tests put things.
+		return startWithNewWorld(context, Map.of("generate-structures", "false"));
+	}
+
+	/** Starts the server with a new world. The properties are added to, or replace, the ones every server here has. */
+	static InstalledServer startWithNewWorld(ClientGameTestContext context, Map<String, String> properties) {
+		TestFiles.delete(folder().resolve("world"));
+		return launch(context, properties);
+	}
+
+	/** Starts the server on a copy of a saved world. The saved world itself is only read. */
+	static InstalledServer startWithCopyOf(ClientGameTestContext context, Path world, Map<String, String> properties) {
+		TestFiles.delete(folder().resolve("world"));
+		TestFiles.copy(world, folder().resolve("world"));
+		return launch(context, properties);
+	}
+
+	/** Starts the server again on the world it had when it stopped. */
+	static InstalledServer startAgain(ClientGameTestContext context, Map<String, String> properties) {
+		StartupChecks.check(Files.exists(worldFolder().resolve("level.dat")), "The server has no world to start again");
+		return launch(context, properties);
+	}
+
+	private static Path folder() {
+		return Path.of(System.getProperty("rubygear.test.serverDir"));
+	}
+
+	/** The server's world on disk. Read it only while the server is stopped. */
+	static Path worldFolder() {
+		return folder().resolve("world");
+	}
+
+	private static InstalledServer launch(ClientGameTestContext context, Map<String, String> properties) {
+		Path dir = folder();
 
 		try {
-			deleteRecursively(dir.resolve("world"));
 			Files.deleteIfExists(dir.resolve("logs/latest.log"));
 			int port = freePort();
-			Files.writeString(dir.resolve("server.properties"), """
-					server-ip=127.0.0.1
-					server-port=%d
-					online-mode=false
-					level-type=minecraft\\:flat
-					max-players=1
-					white-list=false
-					""".formatted(port));
+			Map<String, String> all = new LinkedHashMap<>();
+			all.put("server-ip", "127.0.0.1");
+			all.put("server-port", Integer.toString(port));
+			all.put("online-mode", "false");
+			all.put("level-type", "minecraft\\:flat");
+			all.put("max-players", "4");
+			all.put("white-list", "false");
+			all.putAll(properties);
+			Files.writeString(dir.resolve("server.properties"), all.entrySet().stream()
+					.map(entry -> entry.getKey() + "=" + entry.getValue() + "\n")
+					.collect(Collectors.joining()));
 
 			String java = Path.of(System.getProperty("java.home"), "bin", "java").toString();
 			Process process = new ProcessBuilder(java, "-Xmx1G",
@@ -88,11 +131,87 @@ final class InstalledServer implements AutoCloseable {
 		return new InstalledMods(dir);
 	}
 
+	/** The address a game joins, as a player types it on the multiplayer screen. */
+	String address() {
+		return address;
+	}
+
+	/** Joins and waits until the player stands in the world and the server has reported them. */
+	void join(ClientGameTestContext context) {
+		String name = join(context, address);
+		waitForLog(context, text -> text.contains(name + " joined the game"), 30, "report " + name + " joining");
+	}
+
+	/** Joins the server at that address, waits until the player stands in the world, and returns the player's name. */
+	static String join(ClientGameTestContext context, String address) {
+		startJoining(context, address);
+		context.waitFor(client -> {
+			StartupChecks.check(!(client.gui.screen() instanceof DisconnectedScreen),
+					"The server turned the player away. See its logs/latest.log");
+			return client.level != null && client.player != null && client.gui.screen() == null;
+		}, JOIN_TIMEOUT_TICKS);
+		return context.computeOnClient(client -> client.player.getGameProfile().name());
+	}
+
 	/** Joins from the multiplayer screen's own connection screen. Returns at once. */
 	void startJoining(ClientGameTestContext context) {
+		startJoining(context, address);
+	}
+
+	private static void startJoining(ClientGameTestContext context, String address) {
 		context.runOnClient(client -> ConnectScreen.startConnecting(client.gui.screen(), client,
 				ServerAddress.parseString(address), new ServerData("Test server", address, ServerData.Type.OTHER),
 				false, null));
+	}
+
+	/** Leaves the server, waits until it has reported that, and returns to the title screen. */
+	void leave(ClientGameTestContext context) {
+		String name = context.computeOnClient(client -> client.player.getGameProfile().name());
+		disconnect(context);
+		waitForLog(context, text -> text.contains(name + " left the game"), 30, "report " + name + " leaving");
+	}
+
+	/** Leaves whichever server this game is on and returns to the title screen. */
+	static void disconnect(ClientGameTestContext context) {
+		context.runOnClient((Minecraft client) -> {
+			client.level.disconnect(Component.literal("Disconnecting"));
+			client.disconnectWithSavingScreen();
+		});
+		context.waitFor(client -> client.level == null);
+		context.setScreen(TitleScreen::new);
+	}
+
+	/**
+	 * Types a command in the server's console and returns what the console answered. Fails if the server did not
+	 * understand the command.
+	 */
+	String run(ClientGameTestContext context, String command) {
+		int before = log().text().length();
+		// The console runs commands in order, so its complaint about this unknown one marks the end of the answer.
+		// Unlike a chat message, it does not show on the players' screens.
+		String end = "end-of-answer-" + ++commandsRun;
+		type(command + "\n" + end + "\n");
+		waitForLog(context, text -> text.indexOf(end, before) >= 0, COMMAND_TIMEOUT_SECONDS, "run: " + command);
+		String text = log().text();
+		String answer = text.substring(before, text.indexOf(end, before));
+		StartupChecks.check(!answer.contains("<--[HERE]"), "The server did not understand: " + command + "\n" + answer);
+		return answer;
+	}
+
+	/** Types a command in the server's console. Fails unless the answer holds the expected text. */
+	void run(ClientGameTestContext context, String command, String expected) {
+		String answer = run(context, command);
+		StartupChecks.check(answer.contains(expected),
+				"The server answered \"" + command + "\" without \"" + expected + "\":\n" + answer);
+	}
+
+	private void type(String text) {
+		try {
+			process.getOutputStream().write(text.getBytes(StandardCharsets.UTF_8));
+			process.getOutputStream().flush();
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
 	}
 
 	/** Waits for the server's log to show something. The game keeps running, so its window still responds. */
@@ -107,6 +226,23 @@ final class InstalledServer implements AutoCloseable {
 		}
 	}
 
+	/** Stops the server as its operator does, and waits until it has saved its world and ended without an error. */
+	void stop(ClientGameTestContext context) {
+		type("stop\n");
+		long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(STOP_TIMEOUT_SECONDS);
+
+		while (process.isAlive()) {
+			StartupChecks.check(System.nanoTime() < deadline,
+					"The server did not stop within " + STOP_TIMEOUT_SECONDS + " seconds. See " + dir);
+			context.waitTicks(4);
+		}
+
+		StartupChecks.check(process.exitValue() == 0,
+				"The server ended with exit code " + process.exitValue() + ". See " + dir);
+		StartupChecks.check(log().text().contains("Saving worlds"), "The server did not save its world. See " + dir);
+	}
+
+	/** Ends the server, if it still runs. */
 	@Override
 	public void close() {
 		try {
@@ -129,22 +265,6 @@ final class InstalledServer implements AutoCloseable {
 	private static int freePort() throws IOException {
 		try (ServerSocket socket = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
 			return socket.getLocalPort();
-		}
-	}
-
-	private static void deleteRecursively(Path root) throws IOException {
-		if (!Files.exists(root)) {
-			return;
-		}
-
-		List<Path> paths;
-
-		try (Stream<Path> walk = Files.walk(root)) {
-			paths = walk.sorted(Comparator.reverseOrder()).toList();
-		}
-
-		for (Path path : paths) {
-			Files.delete(path);
 		}
 	}
 }
