@@ -1,7 +1,7 @@
 # Epic 1sFsISQ: The full ruby suit's light
 
 **Phase:** 4 — Ruby armor and its light
-**Status:** Implemented — 2026-12-19
+**Status:** Complete — 2026-12-20
 **Dependencies:** Epic 8eYMuov (the four pieces of ruby armor), Epic 3WAQqIv (checks with several players and server restarts)
 **Planned by:** DrJackAttack
 **Planned:** 2026-12-19

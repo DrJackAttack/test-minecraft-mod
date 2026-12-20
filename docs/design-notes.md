@@ -237,6 +237,8 @@ Choices the requirements do not dictate:
 1. **Blocks do not react to the suit's light.** Glowstone's light melts ice and snow, grows saplings and spreads
    grass; a suit that did so would leave changes behind (TOR-06-0bM0GDG). So `randomTick` and `canSurvive` do
    not see it. Side effect: crops do not grow by it. (26.4's mushrooms have no light check for staying put.)
+   Weather still sees it: near a wearer, as near glowstone, falling snow does not settle and water does not
+   freeze. That changes no block that is already there.
 2. **Spectators and dead players give no light**, so a corpse with `keep_inventory` does not shine.
 3. **The light is at the wearer's block position**, the one F3 shows, and spreads as from a glowstone there,
    whatever block they stand in (slab, water, soul sand).

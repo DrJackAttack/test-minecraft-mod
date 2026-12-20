@@ -59,6 +59,7 @@ Wear all four pieces and you give off light level 15, which fades with distance 
 - Monsters that need darkness, zombies from a spawner too, do not appear where it shines.
 - It goes out when you take any piece off. There is no other way to turn it off.
 - It leaves nothing behind: it does not melt ice or snow, grow plants or crops, or spread grass.
+- In cold places, falling snow does not settle and water does not freeze close to you, as near glowstone.
 - Three pieces give no light, and neither does a player in spectator mode or one who has died.
 
 ## Stats
