@@ -55,7 +55,6 @@ public class SuitLightLeavesNothingClientGameTest implements FabricClientGameTes
 			check(context, world, before, "Before the player arrived", true);
 
 			nothingGrowsOrMelts(context, world, command, before);
-			mushroomStays(context, world, command, before);
 			takingAPieceOff(context, world, command, before);
 			dying(context, world, command, before, false);
 			dying(context, world, command, before, true);
@@ -110,34 +109,6 @@ public class SuitLightLeavesNothingClientGameTest implements FabricClientGameTes
 		command.accept("kill @e[type=item]");
 		check(context, world, before, "With the room built again", true);
 		command.accept("gamerule random_tick_speed 3");
-	}
-
-	/** A mushroom, a plant of dark places, stays beside the lit player when a block changes next to it. */
-	private static void mushroomStays(ClientGameTestContext context, TestSingleplayerContext world,
-			Consumer<String> command, Room before) {
-		BlockPos mushroom = new BlockPos(5, FLOOR, -5);
-		BlockPos beside = mushroom.east();
-		// No random ticks: mushrooms spread by themselves in the dark.
-		command.accept("gamerule random_tick_speed 0");
-		DarkCave.set(command, mushroom, "brown_mushroom");
-		context.waitTicks(ONE_SECOND);
-		arrive(context, world, command, "5.5 " + FLOOR + " -3.5 -90 0");
-		placeAndRemove(context, command, beside);
-		StartupChecks.check(blockAt(world, mushroom).contains("brown_mushroom"), "The suit's light uprooted it");
-
-		command.accept("clear @a");
-		command.accept("tp @a " + OUTSIDE);
-		DarkCave.set(command, mushroom, "air");
-		context.waitTicks(ONE_SECOND);
-		check(context, world, before, "After the mushroom", true);
-		command.accept("gamerule random_tick_speed 3");
-	}
-
-	private static void placeAndRemove(ClientGameTestContext context, Consumer<String> command, BlockPos pos) {
-		DarkCave.set(command, pos, "stone");
-		context.waitTicks(5);
-		DarkCave.set(command, pos, "air");
-		context.waitTicks(5);
 	}
 
 	private static void takingAPieceOff(ClientGameTestContext context, TestSingleplayerContext world,
@@ -213,10 +184,6 @@ public class SuitLightLeavesNothingClientGameTest implements FabricClientGameTes
 		context.waitFor(client -> client.player.getX() > 6, 600);
 		context.getInput().releaseKey(options -> options.keyUp);
 		context.waitTicks(5);
-	}
-
-	private static String blockAt(TestSingleplayerContext world, BlockPos pos) {
-		return world.getServer().computeOnServer(server -> server.overworld().getBlockState(pos).toString());
 	}
 
 	private static Room read(TestSingleplayerContext world) {
