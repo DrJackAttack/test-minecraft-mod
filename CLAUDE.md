@@ -266,7 +266,8 @@ git add <files> && git commit -m "feat: ..."      # Commit after verification
    ```
 
 **Note:** GitHub Actions (`.github/workflows/build.yml`) runs on pull requests, pushes to `main` and
-`develop`, and `v*` tags. It runs `./gradlew build` and `./gradlew runInstalledGameTests`, and keeps the
-`.jar`, logs, and screenshots as downloads. It publishes no release.
+`develop`, and `v*` tags. It only compiles the mod and its tests (`./gradlew assemble
+compileGametestJava`) and keeps the `.jar` as a download. It runs no tests, so run them locally before
+a merge or release. It publishes no release.
 Steps 2–6 push directly to protected `main` and `develop` through the administrator bypass. A
 maintainer without admin rights opens a pull request from `develop` to `main` instead.

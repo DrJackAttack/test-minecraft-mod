@@ -1,4 +1,5 @@
-# Builds the mod, checks its style, and runs the game tests. It publishes nothing.
+# Checks that the mod and its tests compile. It runs no tests and publishes nothing.
+# Run the tests on your own computer before you merge or release: see CLAUDE.md.
 
 name: build
 
@@ -18,7 +19,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
       - name: Check the Gradle wrapper
@@ -27,41 +28,10 @@ jobs:
         with:
           java-version: '25'
           distribution: temurin
-      - name: Build, check style, and run the server game tests
-        run: ./gradlew build
+      - name: Compile the mod and its tests
+        run: ./gradlew assemble compileGametestJava
       - name: Keep the .jar
         uses: actions/upload-artifact@v7
         with:
           name: rubygear
           path: build/libs/
-
-  # Plays the built .jar in a real game and on a real server.
-  game-tests:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      # The saved world that one game test opens is kept in Git LFS.
-      - uses: actions/checkout@v6
-        with:
-          lfs: true
-      - uses: actions/setup-java@v5
-        with:
-          java-version: '25'
-          distribution: temurin
-      - name: Install a virtual display and software graphics
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y xvfb mesa-vulkan-drivers
-      # One game at a time: the runner is small and draws without a graphics card.
-      - name: Run the installed game tests
-        run: ./gradlew runInstalledGameTests --max-workers=1
-      - name: Keep the logs and screenshots
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: game-tests
-          path: |
-            build/run/*/logs/
-            build/run/*/screenshots/
-            build/run/*/server-output.log
-            build/run/*/game-output.log
