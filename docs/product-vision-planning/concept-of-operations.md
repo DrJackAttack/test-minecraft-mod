@@ -1,7 +1,7 @@
 # Ruby Gear — Concept of Operations (ConOps)
 
-**Document Version:** 1.0
-**Date:** 2026-12-17
+**Document Version:** 1.1
+**Date:** 2026-12-19
 **Status:** Draft
 **Companion document:** [Product Vision & Brief](product-vision.md)
 
@@ -10,9 +10,9 @@
 ## 1. Purpose & Scope
 
 This document describes how players and the person running the shared server use Ruby Gear, a Minecraft:
-Java Edition mod that adds ruby ore, rubies, a ruby sword, and ruby tools. It covers the first version, as
-scoped in sections 6 and 7 of the [Product Vision](product-vision.md). Ruby armor and the other
-out-of-scope items are not covered.
+Java Edition mod that adds ruby ore, rubies, a ruby sword, ruby tools, and ruby armor. It covers the mod as
+scoped in section 6 of the [Product Vision](product-vision.md). The out-of-scope items in section 7 are
+not covered.
 
 ## 2. Current State ("As-Is")
 
@@ -34,21 +34,24 @@ Core pain points:
 
 Ruby Gear adds one new material to the game. Ruby ore generates deep in the Overworld, is rarer than
 diamond, and needs a diamond pickaxe or better. Rubies are crafted directly into a sword, pickaxe, axe,
-shovel, and hoe.
+shovel, and hoe, and into a helmet, chestplate, leggings, and boots.
 
-Ruby is an alternative to netherite, not a step on the way to it. The two match in damage and mining
-speed. Ruby takes enchantments better and never needs a trip to the Nether. Netherite lasts longer and
-survives lava.
+Ruby is an alternative to netherite, not a step on the way to it. The two match in damage, mining
+speed, and armor protection. Ruby takes enchantments better and never needs a trip to the Nether.
+Netherite lasts longer and survives lava.
+
+A player who wears all four pieces of ruby armor lights up the area around them, as brightly as glowstone.
+The light moves with them, and goes out when they take any piece off.
 
 The mod is a single `.jar` file, loaded by every player's game and by the shared server. It adds no new
-screens: players use the crafting table, recipe book, enchanting table, anvil, furnace, and creative menu
-they already know.
+screens: players use the crafting table, recipe book, enchanting table, anvil, smithing table, furnace, and
+creative menu they already know.
 
 ## 4. User Roles & Profiles
 
 | Role | Profile | Questions they bring |
 |---|---|---|
-| **Player** | The owner or a friend, playing alone or on the shared server; knows Minecraft well | Where are rubies? What can I make? Is it better than netherite? |
+| **Player** | The owner or a friend, playing alone or on the shared server; knows Minecraft well | Where are rubies? What can I make? Is it better than netherite? How do I make the armor light up? |
 | **Server operator** | Whoever runs the shared server and looks after its world | Will this harm our world? What does everyone need to install? |
 | **Owner, as mod maker** | Makes the mod and hands the file to the group | Which version is each person running? |
 
@@ -92,7 +95,7 @@ they already know.
 6. They mine stone with the Ruby Pickaxe, and it breaks as quickly as with a netherite pickaxe.
 7. They mine obsidian with the Ruby Pickaxe, and the obsidian drops.
 
-**Outcome:** The player has a full ruby set, made from 11 rubies.
+**Outcome:** The player has the ruby sword and all four tools, made from 11 rubies.
 
 ### Scenario 3: Choosing Ruby or Netherite
 
@@ -128,6 +131,8 @@ they already know.
 5. One hits a creature with the Ruby Sword, and it does the same damage as in single-player.
 6. Both players leave the server and join again. Their ruby items are still in their inventories, and
    ruby items stored in chests are still there.
+7. One wears the full ruby suit in a dark cave. The other sees the ruby armor on them, and the light around
+   them.
 
 **Outcome:** The group shares ruby gear, and nothing is lost between sessions.
 
@@ -166,6 +171,34 @@ they already know.
 6. A friend without the mod tries to join. They are turned away with a message, and do not enter the world.
 
 **Outcome:** The group keeps the same world, now with rubies in newly explored areas.
+
+### Scenario 7: Lighting the Way with Ruby Armor
+
+**Actor:** Player
+**Trigger:** The player has rubies to spare and wants armor for deep mining.
+**Goal:** Be well protected, and see in the dark without placing torches.
+
+**Steps:**
+
+1. The player picks up a Ruby, and the ruby armor recipes unlock in the recipe book.
+2. They craft a Ruby Helmet from 5 rubies, a Ruby Chestplate from 8, Ruby Leggings from 7, and Ruby Boots
+   from 4 at a crafting table, in the usual shapes.
+3. They point at each piece in the inventory and see its name, texture, and the same protection values as
+   the netherite piece.
+4. They put on three of the pieces in a dark cave. The cave stays dark.
+5. They put on the fourth piece. The area around them lights up as if glowstone were where they stand:
+   light level 15 at the player, fading with distance.
+6. They walk through the cave. The light moves with them, and the places they leave go dark again.
+7. They stay in one place for a while. Hostile mobs that need darkness do not appear in the lit area.
+8. They wade into deep water, and the light stays on.
+9. They take off the Ruby Helmet, and the light goes out.
+10. They enchant the armor at an enchanting table, where it tends to get better enchantments than netherite
+    armor does. It wears out after about as much damage as diamond armor, sooner than netherite. They repair
+    a worn piece on an anvil with rubies, and it keeps its enchantments.
+11. They add an armor trim to the Ruby Chestplate at a smithing table, and the trim shows on the armor.
+12. They drop a piece of ruby armor in lava, and it burns up.
+
+**Outcome:** The player has armor that rivals netherite, and explores dark places without torches.
 
 ## 6. System Interfaces & Data Flows
 
@@ -213,6 +246,21 @@ the server and the players, as it does its own.
 | Repair | Rubies on an anvil |
 | Lava | Dropped ruby items burn up |
 
+### Ruby armor
+
+| Feature | Behavior |
+|---|---|
+| Items | Helmet, chestplate, leggings, boots |
+| Crafting | 5, 8, 7, and 4 rubies in the usual shapes, at a crafting table |
+| Protection | Same armor, toughness, and knockback resistance as netherite |
+| Enchanting | Better than netherite |
+| Durability | About the same as diamond, lower than netherite |
+| Repair | Rubies on an anvil |
+| Trims | Accepts armor trims at a smithing table |
+| Lava | Dropped ruby armor burns up |
+| Full suit's light | Light level 15 at a player who wears all four pieces, fading with distance like glowstone's; moves with them; works underwater; stops when any piece comes off |
+| Hostile mobs | Those that need darkness do not appear in the lit area |
+
 ### Finding and running it
 
 | Feature | Behavior |
@@ -235,11 +283,14 @@ the server and the players, as it does its own.
 | Accounts and permissions | None of its own; the shared server's own rules apply |
 | Internet | The mod never needs it; only joining the shared server does |
 | Balance | Assumption: ore rarity is enough to keep directly crafted ruby gear from being too easy to get. It may need adjusting after real play |
+| Full suit's light | Leaves nothing behind in the world: it is gone when the player takes a piece off, leaves, dies, or changes dimension, and after the server stops, even after a crash |
+| Balance of the light | Assumption: the suit's cost of 24 rubies is enough to balance the light. It may need adjusting after real play |
 
 ## 9. Glossary
 
 | Term | Definition |
 |---|---|
+| **Armor trim** | A decorative pattern added to armor at a smithing table |
 | **Anvil** | A block used to repair and combine items |
 | **Creative menu** | The list of every item and block, available in creative worlds |
 | **Deepslate** | The dark, harder rock found in the lowest layers of the Overworld |
@@ -249,8 +300,10 @@ the server and the players, as it does its own.
 | **Fabric** | The program that loads mods into Minecraft |
 | **Fabric API** | A shared mod that Ruby Gear and many other Fabric mods need |
 | **Fortune** | An enchantment that can increase what an ore drops |
+| **Full ruby suit** | All four pieces of ruby armor, worn by a player at the same time |
 | **Game log** | The text file where Minecraft records what it does, `logs/latest.log` |
 | **`.jar`** | The single file that contains the mod |
+| **Light level** | Minecraft's measure of brightness, from 0 (dark) to 15 (brightest, like glowstone) |
 | **Mod** | An add-on that changes or extends Minecraft |
 | **`mods` folder** | The folder where Fabric looks for mods to load |
 | **Nether** | A separate, dangerous dimension; the source of netherite |
@@ -259,7 +312,9 @@ the server and the players, as it does its own.
 | **Recipe book** | The in-game list of recipes a player has unlocked |
 | **Redstone** | An existing red material that ruby must not be mistaken for |
 | **Ruby** | The gem this mod adds; used to craft and repair ruby gear |
+| **Ruby armor** | The ruby helmet, chestplate, leggings, and boots |
 | **Ruby gear** | The ruby sword and the four ruby tools |
 | **Ruby ore** | The block that rubies come from, in stone and deepslate versions |
 | **Shared server** | The multiplayer server the group plays on |
 | **Silk Touch** | An enchantment that makes a block drop itself instead of its usual contents |
+| **Smithing table** | A block used to upgrade gear and add armor trims |

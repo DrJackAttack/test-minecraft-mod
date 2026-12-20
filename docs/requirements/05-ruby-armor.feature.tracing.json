@@ -1,0 +1,247 @@
+{
+  "feature_id": "05",
+  "feature_file": "05-ruby-armor.feature.md",
+  "generator": "haiku-sub-agent via /peak-workflow:capture-requirements",
+  "requirements": [
+    {
+      "id": "TOR-05-99otP9O",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "Each ruby armor piece is crafted straight from rubies in the usual armor shape, using the stated ruby counts."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S7",
+            "step": 2,
+            "paraphrase": "The player crafts each ruby armor piece at a crafting table from the required number of rubies."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-05-gpmGIdw",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "The ruby recipes appear in the recipe book so the player does not need a manual to learn them (G4)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S7",
+            "step": 1,
+            "paraphrase": "Picking up a Ruby makes the ruby armor recipes show up in the recipe book."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-05-GxMzsbN",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Ruby armor matches netherite in protection so that it is a real alternative to it (G2)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S7",
+            "step": null,
+            "paraphrase": "The player ends up as well protected in ruby armor as in netherite armor."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-05-aPyLOtu",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "Ruby armor carries the same armor, toughness, and knockback resistance values as netherite."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S7",
+            "step": 3,
+            "paraphrase": "Pointing at each ruby armor piece in the inventory shows the same protection values as the netherite piece."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-05-DEwkqvP",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Ruby takes enchantments better than netherite, which gives the player a reason to choose it (G3)."
+          },
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "Enchanting ruby armor yields better results than enchanting netherite armor."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S7",
+            "step": 10,
+            "paraphrase": "Enchanting ruby armor at an enchanting table tends to give better enchantments than netherite armor gets."
+          }
+        ]
+      },
+      "rationale": "The owner approved golden armor as the measure of 'better than netherite'. The 5% margin allows for the chance in enchanting."
+    },
+    {
+      "id": "TOR-05-EISCf7w",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Ruby wears out sooner than netherite, the cost that balances its strengths (G3)."
+          },
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "Ruby armor durability is about the same as diamond armor, which is lower than netherite."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S7",
+            "step": 10,
+            "paraphrase": "A worn ruby armor piece lasts about as long as diamond armor, and sooner than netherite armor."
+          }
+        ]
+      },
+      "rationale": "The vision says 'about the same as diamond'. The same amount as diamond makes that measurable."
+    },
+    {
+      "id": "TOR-05-VOaFAX2",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "Worn ruby armor is repaired on an anvil using rubies."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S7",
+            "step": 10,
+            "paraphrase": "Repairing a worn ruby armor piece on an anvil with rubies keeps its enchantments."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-05-5dYbbdf",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "Dropped ruby armor burns up in lava, unlike netherite."
+          },
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Ruby does not survive lava while netherite does, so choosing between them is a real trade-off (G3)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S7",
+            "step": 12,
+            "paraphrase": "A ruby armor piece dropped in lava is destroyed."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-05-Ib7KvMZ",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Every ruby item has its own English name and texture so it feels like part of the game (G4)."
+          },
+          {
+            "section": "§9 — Design Direction",
+            "paraphrase": "Ruby armor follows the game's naming pattern, such as Ruby Helmet and Ruby Boots."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S7",
+            "step": 3,
+            "paraphrase": "In the inventory, the player sees each ruby armor piece's own name and texture."
+          }
+        ]
+      },
+      "rationale": "The exact names are fixed by vision §9."
+    },
+    {
+      "id": "TOR-05-ee0SfIe",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§6 — MVP Scope Summary",
+            "paraphrase": "Ruby armor accepts armor trims at a smithing table, the same as the game's other armor."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S7",
+            "step": 11,
+            "paraphrase": "A player adds an armor trim to a ruby armor piece at a smithing table, and the trim shows on the armor."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-05-J2X7MMN",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Each ruby item has its own spot in the creative menu, so players can find it without a guide (G4)."
+          },
+          {
+            "section": "§9 — Design Direction",
+            "paraphrase": "Ruby items are listed beside similar items in the creative menu, so no manual is needed."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S5",
+            "step": 4,
+            "paraphrase": "In the creative menu, the player finds the ruby items beside similar items."
+          }
+        ]
+      }
+    },
+    {
+      "id": "TOR-05-F31gzCt",
+      "traces_to": {
+        "vision": [
+          {
+            "section": "§5 — Goals & Success Criteria (MVP)",
+            "paraphrase": "Players on the shared server see each other holding and wearing ruby gear (G5)."
+          }
+        ],
+        "conops": [
+          {
+            "scenario": "S4",
+            "step": 7,
+            "paraphrase": "One player wearing ruby armor on the shared server is seen in that armor by the other player."
+          }
+        ]
+      }
+    }
+  ],
+  "coverage_gaps": []
+}
