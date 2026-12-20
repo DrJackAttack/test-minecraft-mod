@@ -1,8 +1,8 @@
 # Ruby Gear — Design Decision Notes
 
-> **Note:** This document records the design decisions behind the as-built system, from epics 3WAQqIv
-> (playing on the shared server), OvQhTkN (ruby sword and tools), 8eYMuov (ruby armor), VTPmirY (ruby ore and
-> rubies) and x1PxazV (walking skeleton). Run
+> **Note:** This document records the design decisions behind the as-built system, from epics 1sFsISQ (the full
+> ruby suit's light), 3WAQqIv (playing on the shared server), OvQhTkN (ruby sword and tools), 8eYMuov (ruby armor),
+> VTPmirY (ruby ore and rubies) and x1PxazV (walking skeleton). Run
 > `/peak-workflow:refresh-docs` after completing further epics to add their decisions.
 
 ---

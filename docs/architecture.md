@@ -135,6 +135,7 @@ so it is not saved with the world, not sent to players, and places no blocks.
 |---|---|
 | `light/SuitLight` | One suit's light: the levels in a 29 × 29 × 29 box around the wearer's block, spread by the block light engine's rules. The wearer's own block counts as having no shape, as glowstone has none. Loads no chunk |
 | `light/SuitLights` | All suit lights of one world's block light engine. Replaced as one array, so any thread may read it. Spreads again when a wearer moves to another block, when a block changes within reach, and every 10 ticks while a chunk was missing |
+| `light/SuitLit` | The interface a light engine gets from the mixin, so `SuitLightTracker` can reach the suits' lights of a world's block light engine |
 | `light/SuitLightTracker` | Each tick, the wearers of a world: alive, not spectating, all four pieces on. Registered for server ticks by `RubyGear` |
 | `client/SuitLightView` | The same update for the player's game each client tick, then has the changed 16-block sections drawn again |
 | `mixin/LightEngineMixin` | `LightEngine.getLightValue` returns the higher of the world's level and the suits'; `checkBlock` reports block changes |
