@@ -195,9 +195,9 @@ keep flowing.
 **Rationale:** Adding the mod to a saved world is tested against a real world made without it, not a fresh
 one. Waiting for a quiet visit keeps the saved blocks stable, so the test can compare them block by block.
 
-## 22. Look-and-Feel Requirements Are Judged by a Person
+## 22. Operator-Observed Requirements Are Judged by a Person
 
-**Decision:** A requirement about how something looks in play is judged by a person with a checklist in
+**Decision:** A requirement marked operator-observed (TOR-04-P71Nw1n) is judged by a person with a checklist in
 `tests/manual/`, in the running games. The friend's game also saves screenshots, so the result can be checked
 again later.
 
@@ -236,6 +236,7 @@ checklist names the exact steps, so the judgment can be repeated.
   of the ruby tools in the inventory in `./gradlew runClient` is not recorded; the client-test screenshots
   stand in for it.
 - **CI time limit is unproven.** Whether GitHub's build fits its 30-minute limit with the two-game runs is
-  unproven until the branch is pushed. Today's installed runs took about 6 minutes locally, against that limit.
+  unproven until the branch is pushed. At wrapup on 2026-12-19, the build, client tests and installed tests together took about 4 minutes
+  locally.
 - **Parallel probe runs.** During parallel runs without Ruby Gear, one game stalled for about 4 minutes before
   joining, and one crashed natively while loading textures. Neither was traced to this mod's code.
