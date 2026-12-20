@@ -50,3 +50,4 @@ Afterwards, set `online-mode` and `white-list` back to what they were.
 
 | Date | Observer | Result (PASS / FAIL) | Notes |
 |------|----------|----------------------|-------|
+| 2026-12-19 | DrJackAttack | PASS | All five pieces seen in the other player's hand, in ruby colour, moving with the swing. Two windows on one computer. |
