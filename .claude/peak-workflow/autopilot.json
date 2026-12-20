@@ -1,0 +1,8 @@
+{
+  "budgets": {
+    "plan": {
+      "model": "opus",
+      "effort": "high"
+    }
+  }
+}
