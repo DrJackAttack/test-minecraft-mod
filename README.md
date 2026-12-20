@@ -30,7 +30,7 @@ Ruby armor is planned and is not in this version.
 2. Put the Fabric API `.jar` and `rubygear-0.1.0.jar` in your `mods` folder.
 3. Start the Fabric profile in the Minecraft Launcher.
 
-There is no download page yet: get `rubygear-0.1.0.jar` from the person who invited you, or
+**Download:** get `rubygear-0.1.0.jar` from the [Releases page](https://github.com/DrJackAttack/test-minecraft-mod/releases), or
 [build it](#building-from-source).
 
 **Step-by-step instructions:** [Installing Ruby Gear](docs/installing.md) covers Windows, macOS, Linux,

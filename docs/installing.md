@@ -14,7 +14,8 @@ the same Minecraft version and the same Ruby Gear `.jar`.
 
 - **Fabric Loader**, from [fabricmc.net/use](https://fabricmc.net/use/)
 - **Fabric API** for 26.4, from [modrinth.com/mod/fabric-api](https://modrinth.com/mod/fabric-api)
-- **Ruby Gear**, `rubygear-0.1.0.jar`, from the person who invited you (not a file ending in `-sources.jar`)
+- **Ruby Gear**, `rubygear-0.1.0.jar`, from the
+  [Releases page](https://github.com/DrJackAttack/test-minecraft-mod/releases) (not the "Source code" downloads)
 
 ## Play on your own computer
 
