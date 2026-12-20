@@ -3,6 +3,10 @@
 `ExistingWorldClientGameTest` (TOR-04-Er1a7tr, TOR-04-H6z1cmz) adds Ruby Gear to this world and checks what
 happens to it. The test works on a copy. Do not open this folder in a game: the game would change it.
 
+The files in `world/` are kept in [Git LFS](https://git-lfs.com). Install it before cloning, or run
+`git lfs install` and then `git lfs pull` in an existing clone. Without it the files are small text
+placeholders, and the test fails.
+
 ## How it was made
 
 ```bash

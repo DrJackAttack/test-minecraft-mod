@@ -30,6 +30,8 @@ anyone has a world that uses the mod: the items and blocks in that world would b
   the default `java` there is version 8, which cannot run this build.
   `gradle/gradle-daemon-jvm.properties` makes Gradle find and use JDK 25 by itself, so `JAVA_HOME` can
   stay as it is.
+- **Git LFS:** the tests' saved world is kept in it. Run `git lfs install` once; in a clone made
+  without it, run `git lfs pull`.
 - **Start the game with the mod:** `./gradlew runClient`
 - **Start a development server with the mod:** `./gradlew runServer`
 - **Start a second player's game beside `runClient`:** `./gradlew runSecondClient` (player `Friend`)
