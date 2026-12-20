@@ -10,3 +10,4 @@
 {"path":"src/gametest/java/io/github/drjackattack/rubygear/test/TwoPlayersClientGameTest.java","reason":"passes the friend run to SecondGame.start, which now takes it; its checks are unchanged"}
 {"path":"src/gametest/java/io/github/drjackattack/rubygear/test/TestRun.java","reason":"adds the two runs of the three-player check (TOR-06-pI2j2hg); existing runs are unchanged"}
 {"path":"src/gametest/resources/fabric.mod.json","reason":"lists the new suit light test classes so they run"}
+{"path":"src/gametest/java/io/github/drjackattack/rubygear/test/SuitLightLeavesNothingClientGameTest.java","reason":"removes the mushroom case, which could not fail: in Minecraft 26.4 a mushroom staying in place does not depend on light; TOR-06-0bM0GDG is kept by the other cases in the file"}
