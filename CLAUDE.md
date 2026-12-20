@@ -161,6 +161,23 @@ Run every applicable check before marking an epic Implemented or Complete:
 - Most Fabric tutorials online target older Minecraft versions. Check names and build settings against
   the 26.4 template and current Fabric docs before copying them.
 
+## Player Documentation
+
+Players and server owners read these, so keep them true:
+
+| File | Covers |
+|---|---|
+| `README.md` | Features, requirements, quick install, what is not in this version |
+| `docs/installing.md` | Installing, joining and running a server, updating, removing, troubleshooting |
+| `docs/playing.md` | Where to find things, recipes, stats, commands |
+| `CHANGELOG.md` | What each version adds, changes, or fixes |
+
+**Every new feature or change gets a check of all four, and the affected ones are updated on the same
+branch, before it merges** — epics, quick fixes, and releases alike. That includes new items or blocks,
+changed recipes, stats, world generation or messages, and new versions of the mod, Minecraft, Fabric
+Loader, Fabric API, or Java (the version and the `.jar` name are written out in these files). Take the
+facts from the mod's code and data, not from memory.
+
 ## Reference Materials
 
 - Fabric documentation: https://docs.fabricmc.net/develop/
