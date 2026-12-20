@@ -22,7 +22,7 @@ the server.
 | Game | Minecraft: Java Edition 26.4 | The program the mod runs inside |
 | Language | Java 25 | Mod code |
 | Mod loader | Fabric Loader 0.20.1 | Loads the mod into Minecraft |
-| Mod library | Fabric API (the latest build for 26.4) | Registration, events, and game test support |
+| Mod library | Fabric API 0.169.4+26.4 (pinned in `gradle.properties`) | Registration, events, and game test support |
 | Build | Gradle 9.8.2 (through the wrapper) with Fabric Loom 1.19.7 | Builds the mod `.jar` and launches the development game |
 | Lint | Checkstyle 14.5.0 (`./gradlew lint`) | Checks the style of all Java code; `./gradlew build` runs it too |
 | Tests | Fabric game tests (`src/gametest`) | Automated checks inside a real running Minecraft |

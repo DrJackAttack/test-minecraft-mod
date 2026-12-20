@@ -1,7 +1,8 @@
 # Ruby Gear — Design Decision Notes
 
-> **Note:** This document records the design decisions behind the as-built system, from epics OvQhTkN
-> (ruby sword and tools), VTPmirY (ruby ore and rubies) and x1PxazV (walking skeleton). Run
+> **Note:** This document records the design decisions behind the as-built system, from epics 3WAQqIv
+> (playing on the shared server), OvQhTkN (ruby sword and tools), VTPmirY (ruby ore and rubies) and
+> x1PxazV (walking skeleton). Run
 > `/peak-workflow:refresh-docs` after completing further epics to add their decisions.
 
 ---
@@ -151,6 +152,58 @@ for block breaking.
 **Rationale:** Fabric's `FakePlayer` opens no menus and does not tick, so menus, pickup, and recipe unlocks
 could not be checked through it. A real player meets the same rules a friend does.
 
+## 17. Two-Player Tests Start the Friend's Game From the First
+
+**Decision:** The first two-player game test starts the friend's game (`SecondGame`) itself, in its own folder,
+with its own mods and player name. The whole run needs one Gradle worker.
+
+**Rationale:** One Gradle worker is enough for the whole run. The friend's game output stays in its own folder
+(`build/run/friendClient/`) for inspection.
+
+## 18. The Two Games Signal Through Files
+
+**Decision:** The two test games keep in step through small files (`Signals`), each waiting up to 120 seconds
+for the other. The files carry no game content: what one player sees or holds of the other still comes only
+from the server.
+
+**Rationale:** The test checks what the server actually sends, as a friend would receive it. A test that
+shared state directly would prove less.
+
+## 19. Test Worlds Generate No Villages
+
+**Decision:** The installed test servers turn off structure generation, so their flat worlds contain no
+villages.
+
+**Rationale:** With villages on, a player could spawn inside one, and a house or a villager could block the
+crosshair. That timed out a two-player test once during epic 3WAQqIv.
+
+## 20. Test Classes Load Without Ruby Gear
+
+**Decision:** No static field in `src/gametest` may use the mod's classes. Test classes are loaded in runs
+without Ruby Gear too.
+
+**Rationale:** The missing-mod and make-existing-world runs load the same test classes without the mod, so the
+tests must not depend on the mod's classes being present.
+
+## 21. The Existing World Is Kept in Git and Remade on Demand
+
+**Decision:** A world made without Ruby Gear is kept in `src/gametest/resources/existing-world/` (about 6 MB,
+binary in `.gitattributes`). `./gradlew makeExistingWorld` makes it anew, and it is remade for each new
+Minecraft version. The maker plays until a whole visit changes no block, because water and lava in new caves
+keep flowing.
+
+**Rationale:** Adding the mod to a saved world is tested against a real world made without it, not a fresh
+one. Waiting for a quiet visit keeps the saved blocks stable, so the test can compare them block by block.
+
+## 22. Look-and-Feel Requirements Are Judged by a Person
+
+**Decision:** A requirement about how something looks in play is judged by a person with a checklist in
+`tests/manual/`, in the running games. The friend's game also saves screenshots, so the result can be checked
+again later.
+
+**Rationale:** A test can confirm a texture is loaded, but not that a ruby tool reads as ruby in a swing. The
+checklist names the exact steps, so the judgment can be repeated.
+
 ---
 
 ## Known Issues and Deferred Work
@@ -178,7 +231,11 @@ could not be checked through it. A real player meets the same rules a friend doe
   still run before Fabric's comparison once the mod registers blocks. With the ruby blocks and items
   registered, `./gradlew runInstalledGameTests` (including the missing-mod test, TOR-01-AffKL3E) passed in
   the ruby ore epic's implementation and again at its wrapup. Re-run it whenever an epic adds registrations.
-- **Owner's in-game look at ruby gear is not done.** The owner has not yet looked at the ruby tool textures
-  in `./gradlew runClient`; the client-test screenshots stand in for it.
+- **Owner's in-game look at ruby gear is partly done.** The in-hand look (each of the five tools, in ruby
+  colour, swinging) was observed by the owner in the two-window check (TOR-04-P71Nw1n, 2026-12-19). The look
+  of the ruby tools in the inventory in `./gradlew runClient` is not recorded; the client-test screenshots
+  stand in for it.
+- **CI time limit is unproven.** Whether GitHub's build fits its 30-minute limit with the two-game runs is
+  unproven until the branch is pushed. Today's installed runs took about 6 minutes locally, against that limit.
 - **Parallel probe runs.** During parallel runs without Ruby Gear, one game stalled for about 4 minutes before
   joining, and one crashed natively while loading textures. Neither was traced to this mod's code.
