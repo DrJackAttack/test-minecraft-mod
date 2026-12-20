@@ -1,7 +1,8 @@
 # Ruby Gear — Architecture Document
 
-> **Note:** This document describes the as-built system after epics 3WAQqIv (playing on the shared server),
-> OvQhTkN (ruby sword and tools), 8eYMuov (ruby armor), VTPmirY (ruby ore and rubies) and x1PxazV (walking skeleton). Run
+> **Note:** This document describes the as-built system after epics 1sFsISQ (the full ruby suit's light),
+> 3WAQqIv (playing on the shared server), OvQhTkN (ruby sword and tools), 8eYMuov (ruby armor), VTPmirY
+> (ruby ore and rubies) and x1PxazV (walking skeleton). Run
 > `/peak-workflow:refresh-docs` after completing further epics.
 
 ---
@@ -125,6 +126,26 @@ item model in `assets/rubygear/items/` picks a trimmed model by the trim's mater
 is the game's own. Ruby armor is in the game's four armor tags, which already feed its trim and enchantment
 tags.
 
+### The full suit's light
+
+The light is a layer of its own, added where light is read. It is never written into Minecraft's light data,
+so it is not saved with the world, not sent to players, and places no blocks.
+
+| Part | Does |
+|---|---|
+| `light/SuitLight` | One suit's light: the levels in a 29 × 29 × 29 box around the wearer's block, spread by the block light engine's rules. The wearer's own block counts as having no shape, as glowstone has none. Loads no chunk |
+| `light/SuitLights` | All suit lights of one world's block light engine. Replaced as one array, so any thread may read it. Spreads again when a wearer moves to another block, when a block changes within reach, and every 10 ticks while a chunk was missing |
+| `light/SuitLit` | The interface a light engine gets from the mixin, so `SuitLightTracker` can reach the suits' lights of a world's block light engine |
+| `light/SuitLightTracker` | Each tick, the wearers of a world: alive, not spectating, all four pieces on. Registered for server ticks by `RubyGear` |
+| `client/SuitLightView` | The same update for the player's game each client tick, then has the changed 16-block sections drawn again |
+| `mixin/LightEngineMixin` | `LightEngine.getLightValue` returns the higher of the world's level and the suits'; `checkBlock` reports block changes |
+| `mixin/BlockStateBaseMixin` | `randomTick` and `canSurvive` run as if no one wore a suit |
+
+The server and every player's game work out the light by themselves from the armor each player wears, so no
+packet of the mod's own carries it. Everything that reads light through `getLightValue` sees it: drawing, the
+F3 screen, monster spawning, and light checks in commands. Saving chunks, light packets, and the engine's own
+spreading read the raw data and do not. The mixins are listed in `src/main/resources/rubygear.mixins.json`.
+
 ### Missing-mod check
 
 `ModPresenceCheck` asks each joining game a question during login. `RubyGearClient` answers it. A game
@@ -143,18 +164,21 @@ Every test drives a running Minecraft and cites the requirement it checks.
 | `./gradlew runClientGameTest` | A client test (`FabricClientGameTest`) in a development game | Screens, and what a player sees and does |
 | `./gradlew runInstalledGameTests` | The client tests that need it, in a game with the built `.jar` in its `mods` folder | Installing, and playing on a separate server |
 
-`runInstalledGameTests` is made of four runs, each with its own game and server folders under `build/run/`:
+`runInstalledGameTests` is made of five runs, each with its own game and server folders under `build/run/`:
 
 | Task | Plays |
 |---|---|
-| `runInstalledClientGameTest` | Alone and on a server: installing, damage against single-player, restart and rejoin |
+| `runInstalledClientGameTest` | Alone and on a server: installing, damage against single-player, restart and rejoin, and no light left after the server is killed |
 | `runMissingModClientGameTest` | Joining a server from a game without Ruby Gear |
 | `runTwoPlayersClientGameTest` | Two games on one server |
 | `runExistingWorldClientGameTest` | Adding the mod to a saved world made without it |
+| `runThreePlayersClientGameTest` | Three games on one server: two players in the full suit, one who checks what they see |
 
 - **Two players:** the first game starts the friend's game itself (`SecondGame`), with its own folder, mods,
   and player name; its output is in `build/run/friendClient/game-output.log`. The two keep in step through
-  small files (`Signals`). What a player sees or gets still comes only from the server.
+  small files (`Signals`). What a player sees or gets still comes only from the server. The three-player run
+  starts its two other games the same way, one after the other (`build/run/wearerClient`, `keeperClient`).
+- **Dark places:** `DarkCave` builds closed stone rooms by commands and reads light maps to compare.
 - **A world without Ruby Gear:** kept in `src/gametest/resources/existing-world/` (its `README.md` says how
   it was made; `./gradlew makeExistingWorld` makes it anew). The test compares saved chunks block by block,
   reading the world's files (`SavedWorld`).

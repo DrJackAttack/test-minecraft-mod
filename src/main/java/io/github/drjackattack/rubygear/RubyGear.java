@@ -6,6 +6,7 @@ import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import io.github.drjackattack.rubygear.light.SuitLightTracker;
 import io.github.drjackattack.rubygear.network.ModPresenceCheck;
 import io.github.drjackattack.rubygear.registry.RubyBlocks;
 import io.github.drjackattack.rubygear.registry.RubyItems;
@@ -26,6 +27,7 @@ public class RubyGear implements ModInitializer {
 		RubyBlocks.register();
 		RubyItems.register();
 		RubyWorldGen.register();
+		SuitLightTracker.register();
 	}
 
 	/** The version of the running mod, as Fabric Loader reports it. */

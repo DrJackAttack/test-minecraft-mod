@@ -178,7 +178,8 @@ def installedServer = installServer('installed')
 def runInstalledClientGameTest = tasks.register('runInstalledClientGameTest', ClientProductionRunTask) {
 	description = 'Plays the installed mod, alone and on an installed server.'
 	playInstalled(it, 'installed', installedClient, installedServer, ['StartupClientGameTest',
-			'InstalledServerClientGameTest', 'SameDamageClientGameTest', 'ServerRestartClientGameTest'])
+			'InstalledServerClientGameTest', 'SameDamageClientGameTest', 'ServerRestartClientGameTest',
+			'SuitLightAfterCrashClientGameTest'])
 }
 
 def missingModClient = installClient('missingMod', false)
@@ -200,6 +201,24 @@ def runTwoPlayersClientGameTest = tasks.register('runTwoPlayersClientGameTest', 
 	jvmArgs.add friendClient.dir.map { "-Drubygear.test.friendDir=${it.asFile.absolutePath}".toString() }
 	programArgs.addAll '--username', 'Miner'
 	playInstalled(it, 'two-players', twoPlayersClient, twoPlayersServer, ['TwoPlayersClientGameTest'])
+}
+
+def threePlayersClient = installClient('threePlayers')
+def threePlayersServer = installServer('threePlayers')
+def wearerClient = installClient('wearer')
+def keeperClient = installClient('keeper')
+
+// As for two players: this game starts the other two and the server by itself.
+def runThreePlayersClientGameTest = tasks.register('runThreePlayersClientGameTest', ClientProductionRunTask) {
+	description = 'Plays three installed games together on an installed server, two of them in the full ruby suit.'
+	dependsOn wearerClient.tasks, keeperClient.tasks
+	// Not beside the two-player run: seven games and two servers at once ask too much of a computer.
+	mustRunAfter runTwoPlayersClientGameTest
+	jvmArgs.add wearerClient.dir.map { "-Drubygear.test.wearerDir=${it.asFile.absolutePath}".toString() }
+	jvmArgs.add keeperClient.dir.map { "-Drubygear.test.keeperDir=${it.asFile.absolutePath}".toString() }
+	programArgs.addAll '--username', 'Miner'
+	playInstalled(it, 'three-players', threePlayersClient, threePlayersServer,
+			['ThreePlayersSuitLightClientGameTest'])
 }
 
 // A world made without Ruby Gear, kept in git: see its README.md.
@@ -257,5 +276,5 @@ tasks.register('runInstalledGameTests') {
 	group = 'verification'
 	description = 'Runs every game test that uses the built .jar in real mods folders.'
 	dependsOn runInstalledClientGameTest, runMissingModClientGameTest, runTwoPlayersClientGameTest,
-			runExistingWorldClientGameTest
+			runExistingWorldClientGameTest, runThreePlayersClientGameTest
 }

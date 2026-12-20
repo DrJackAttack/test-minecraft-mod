@@ -14,7 +14,7 @@ import net.fabricmc.loader.api.FabricLoader;
 
 /**
  * Another player's game, in a process of its own: the same Minecraft and tests as this one, with its own folder
- * (and so its own mods folder), player name, and window. It runs the tests for {@link TestRun#FRIEND}.
+ * (and so its own mods folder), player name, and window. It runs the tests of the run it is started for.
  */
 final class SecondGame implements AutoCloseable {
 	private static final String MAIN_CLASS = "net.fabricmc.loader.impl.launch.knot.KnotClient";
@@ -32,8 +32,12 @@ final class SecondGame implements AutoCloseable {
 		this.signals = signals;
 	}
 
-	/** Starts a game for a player of that name, who plays from gameDir and will join the server at that address. */
-	static SecondGame start(ClientGameTestContext context, Path gameDir, String playerName, String serverAddress) {
+	/**
+	 * Starts a game that plays the tests of that run, for a player of that name, who plays from gameDir and will join
+	 * the server at that address.
+	 */
+	static SecondGame start(ClientGameTestContext context, TestRun run, Path gameDir, String playerName,
+			String serverAddress) {
 		new InstalledMods(gameDir).holdOnlyFabricApiAndRubyGear();
 		Path signalDir = gameDir.resolve("signals");
 		TestFiles.delete(signalDir);
@@ -46,7 +50,7 @@ final class SecondGame implements AutoCloseable {
 			command.add(Path.of(System.getProperty("java.home"), "bin", "java").toString());
 			command.addAll(ManagementFactory.getRuntimeMXBean().getInputArguments());
 			// For a property given twice, Java uses the last one.
-			command.add("-Drubygear.test.run=friend");
+			command.add("-Drubygear.test.run=" + run.id());
 			command.add("-Drubygear.test.signalDir=" + signalDir.toAbsolutePath());
 			command.add("-Drubygear.test.serverAddress=" + serverAddress);
 			command.add("-cp");

@@ -20,6 +20,10 @@ enum TestRun {
 	TWO_PLAYERS("two-players"),
 	/** A friend's game, with the built .jar. Another game's test starts it: see {@link SecondGame}. */
 	FRIEND("friend"),
+	/** The game of the player without a suit, with the built .jar. It starts a server and two more games. */
+	THREE_PLAYERS("three-players"),
+	/** The game of a player who wears the ruby suit, with the built .jar. Another game's test starts it. */
+	SUIT_FRIEND("suit-friend"),
 	/** A game and a server with the built .jar, and a world made without it. */
 	EXISTING_WORLD("existing-world"),
 	/** A game and a server with Fabric API only. Not a test: it makes the world for EXISTING_WORLD. */
@@ -29,6 +33,11 @@ enum TestRun {
 
 	TestRun(String id) {
 		this.id = id;
+	}
+
+	/** The name the Gradle task, or the game that starts another, gives the run. */
+	String id() {
+		return id;
 	}
 
 	static TestRun current() {

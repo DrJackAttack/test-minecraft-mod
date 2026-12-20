@@ -41,4 +41,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
   lava.
 - Ruby armor has English names, its own textures in the inventory and when worn, and places in the creative
   menu next to the diamond armor.
+- A player who wears all four pieces of ruby armor gives off light level 15 that fades like glowstone's,
+  moves with them, works underwater, keeps monsters that need darkness from appearing, and is seen by other
+  players. It changes no blocks and leaves nothing behind in the world.
 - An installation guide for players and server owners, and a player guide.
