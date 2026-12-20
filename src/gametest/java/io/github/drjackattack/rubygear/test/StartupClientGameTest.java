@@ -14,7 +14,7 @@ import net.minecraft.client.gui.screens.TitleScreen;
 public class StartupClientGameTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		if (TestRun.current() == TestRun.MISSING_MOD) {
+		if (TestRun.current() != TestRun.DEVELOPMENT && TestRun.current() != TestRun.INSTALLED) {
 			return;
 		}
 

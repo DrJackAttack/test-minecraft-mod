@@ -1,7 +1,7 @@
 # Epic 3WAQqIv: Playing on the shared server
 
 **Phase:** 3 — Shared server
-**Status:** Not Started
+**Status:** Paused
 **Dependencies:** Epic VTPmirY (the Ruby and ruby ore), Epic OvQhTkN (ruby sword and tools)
 **Planned by:** DrJackAttack
 **Planned:** 2026-12-17

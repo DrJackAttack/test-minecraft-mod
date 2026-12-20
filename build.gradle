@@ -14,6 +14,17 @@ loom {
 			sourceSet sourceSets.client
 		}
 	}
+
+	runs {
+		// A second window beside `runClient`, for what one player must see another do: see tests/manual.
+		create('secondClient') {
+			client()
+			configName = 'Second Minecraft Client'
+			source sourceSets.client
+			runDir 'run/second'
+			programArgs '--username', 'Friend'
+		}
+	}
 }
 
 // Game tests live in src/gametest, in a test mod of their own.
@@ -90,9 +101,6 @@ tasks.register('lint') {
 // them, with the server in a process of its own. Run them all with `runInstalledGameTests`.
 // ------------------------------------------------------------------------------------------------
 
-def installedClientDir = layout.buildDirectory.dir('run/installedClient')
-def missingModClientDir = layout.buildDirectory.dir('run/missingModClient')
-
 // The tests. Like the module that runs them, they are handed to the game separately and never sit in a mods folder.
 def gametestJar = tasks.register('gametestJar', Jar) {
 	from sourceSets.gametest.output
@@ -100,16 +108,27 @@ def gametestJar = tasks.register('gametestJar', Jar) {
 	destinationDirectory = layout.buildDirectory.dir('test-mods')
 }
 
-// Each run gets a server folder of its own, so that the runs can go side by side.
-def installServer = { String name ->
+// Puts Fabric API, and Ruby Gear where the run has it, in a mods folder.
+def installMods = { String taskName, Provider<Directory> dir, boolean withRubyGear ->
+	tasks.register(taskName, Sync) {
+		if (withRubyGear) {
+			from tasks.named('jar')
+		}
+		from configurations.installedFabricApi
+		into dir.map { it.dir('mods') }
+	}
+}
+
+// Each run gets a game folder and a server folder of its own, so that the runs can go side by side.
+def installClient = { String name, boolean withRubyGear = true ->
+	def dir = layout.buildDirectory.dir("run/${name}Client")
+	return [dir: dir, tasks: [installMods("${name}ClientMods", dir, withRubyGear)]]
+}
+
+def installServer = { String name, boolean withRubyGear = true ->
 	def dir = layout.buildDirectory.dir("run/${name}Server")
 	def versions = "fabric-loader-version=${project.loader_version}\ngame-version=${project.minecraft_version}\n".toString()
-
-	def mods = tasks.register("${name}ServerMods", Sync) {
-		from tasks.named("jar")
-		from configurations.installedFabricApi
-		into dir.map { it.dir("mods") }
-	}
+	def mods = installMods("${name}ServerMods", dir, withRubyGear)
 
 	def launcher = tasks.register("${name}ServerLauncher", Sync) {
 		inputs.property "versions", versions
@@ -124,20 +143,6 @@ def installServer = { String name ->
 	}
 
 	return [dir: dir, tasks: [mods, launcher]]
-}
-
-def installedServer = installServer("installed")
-def missingModServer = installServer("missingMod")
-
-def installClientMods = tasks.register('installClientMods', Sync) {
-	from tasks.named('jar')
-	from configurations.installedFabricApi
-	into installedClientDir.map { it.dir('mods') }
-}
-
-def installMissingModClientMods = tasks.register('installMissingModClientMods', Sync) {
-	from configurations.installedFabricApi
-	into missingModClientDir.map { it.dir('mods') }
 }
 
 // A game that starts without running the tests also ends without an error. So each test writes its name
@@ -158,22 +163,86 @@ def requirePassed = { ClientProductionRunTask task, List<String> tests ->
 	}
 }
 
+// A game in `client` that starts `server` by itself and plays the tests for that run (see TestRun).
+def playInstalled = { ClientProductionRunTask task, String run, Map client, Map server, List<String> tests ->
+	task.dependsOn client.tasks, server.tasks
+	task.runDir = client.dir
+	task.jvmArgs.add "-Drubygear.test.run=${run}".toString()
+	task.jvmArgs.add server.dir.map { "-Drubygear.test.serverDir=${it.asFile.absolutePath}".toString() }
+	requirePassed(task, tests)
+}
+
+def installedClient = installClient('installed')
+def installedServer = installServer('installed')
+
 def runInstalledClientGameTest = tasks.register('runInstalledClientGameTest', ClientProductionRunTask) {
 	description = 'Plays the installed mod, alone and on an installed server.'
-	dependsOn installClientMods, installedServer.tasks
-	runDir = installedClientDir
-	jvmArgs.add '-Drubygear.test.run=installed'
-	requirePassed(it, ['StartupClientGameTest', 'InstalledServerClientGameTest'])
-	jvmArgs.add installedServer.dir.map { "-Drubygear.test.serverDir=${it.asFile.absolutePath}".toString() }
+	playInstalled(it, 'installed', installedClient, installedServer, ['StartupClientGameTest',
+			'InstalledServerClientGameTest', 'SameDamageClientGameTest', 'ServerRestartClientGameTest'])
 }
+
+def missingModClient = installClient('missingMod', false)
+def missingModServer = installServer('missingMod')
 
 def runMissingModClientGameTest = tasks.register('runMissingModClientGameTest', ClientProductionRunTask) {
 	description = 'Joins an installed server from a game without Ruby Gear.'
-	dependsOn installMissingModClientMods, missingModServer.tasks
-	runDir = missingModClientDir
-	jvmArgs.add '-Drubygear.test.run=missing-mod'
-	requirePassed(it, ['MissingModClientGameTest'])
-	jvmArgs.add missingModServer.dir.map { "-Drubygear.test.serverDir=${it.asFile.absolutePath}".toString() }
+	playInstalled(it, 'missing-mod', missingModClient, missingModServer, ['MissingModClientGameTest'])
+}
+
+def twoPlayersClient = installClient('twoPlayers')
+def twoPlayersServer = installServer('twoPlayers')
+def friendClient = installClient('friend')
+
+// This game starts the friend's game and the server by itself, so the whole run needs one Gradle worker.
+def runTwoPlayersClientGameTest = tasks.register('runTwoPlayersClientGameTest', ClientProductionRunTask) {
+	description = 'Plays two installed games together on an installed server.'
+	dependsOn friendClient.tasks
+	jvmArgs.add friendClient.dir.map { "-Drubygear.test.friendDir=${it.asFile.absolutePath}".toString() }
+	programArgs.addAll '--username', 'Miner'
+	playInstalled(it, 'two-players', twoPlayersClient, twoPlayersServer, ['TwoPlayersClientGameTest'])
+}
+
+// A world made without Ruby Gear, kept in git: see its README.md.
+def existingWorldDir = layout.projectDirectory.dir('src/gametest/resources/existing-world')
+def existingWorldClient = installClient('existingWorld')
+def existingWorldServer = installServer('existingWorld')
+
+def runExistingWorldClientGameTest = tasks.register('runExistingWorldClientGameTest', ClientProductionRunTask) {
+	description = 'Opens a world made without Ruby Gear on an installed server.'
+	jvmArgs.add "-Drubygear.test.existingWorld=${existingWorldDir.asFile.absolutePath}".toString()
+	programArgs.addAll '--username', 'Explorer'
+	playInstalled(it, 'existing-world', existingWorldClient, existingWorldServer, ['ExistingWorldClientGameTest'])
+}
+
+def makeExistingWorldClient = installClient('makeExistingWorld', false)
+def makeExistingWorldServer = installServer('makeExistingWorld', false)
+
+def playExistingWorld = tasks.register('playExistingWorld', ClientProductionRunTask) {
+	description = 'Plays the world for makeExistingWorld, in a game and on a server without Ruby Gear.'
+	programArgs.addAll '--username', 'Explorer'
+	playInstalled(it, 'make-existing-world', makeExistingWorldClient, makeExistingWorldServer, ['ExistingWorldMaker'])
+}
+
+tasks.register('makeExistingWorld', Sync) {
+	group = 'verification'
+	description = 'Makes the world without Ruby Gear anew, in src/gametest/resources. Not part of any check.'
+	dependsOn playExistingWorld
+	from(makeExistingWorldServer.dir.map { it.dir('world') }) {
+		into 'world'
+		exclude 'session.lock', '**/*.dat_old'
+	}
+	from(makeExistingWorldClient.dir) {
+		include 'items.txt'
+	}
+	into existingWorldDir
+	preserve {
+		include 'README.md'
+	}
+}
+
+// The test reads this world from its folder; it need not be in the test mod as well.
+tasks.named('processGametestResources') {
+	exclude 'existing-world/**'
 }
 
 tasks.withType(ClientProductionRunTask).configureEach {
@@ -187,5 +256,6 @@ tasks.withType(ClientProductionRunTask).configureEach {
 tasks.register('runInstalledGameTests') {
 	group = 'verification'
 	description = 'Runs every game test that uses the built .jar in real mods folders.'
-	dependsOn runInstalledClientGameTest, runMissingModClientGameTest
+	dependsOn runInstalledClientGameTest, runMissingModClientGameTest, runTwoPlayersClientGameTest,
+			runExistingWorldClientGameTest
 }

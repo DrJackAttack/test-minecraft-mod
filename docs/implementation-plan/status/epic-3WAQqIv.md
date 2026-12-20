@@ -1,6 +1,6 @@
-status: Not Started
-owner: —
+status: Paused
+owner: DrJackAttack
 implemented: —
 completed: —
-handoff: —
+handoff: session-handoffs/epic-3WAQqIv-paused.md
 requirements: TOR-04-Gs69jYs, TOR-04-FlFoXgz, TOR-04-P71Nw1n, TOR-04-iXygDk5, TOR-04-Uo10Qf9, TOR-04-Er1a7tr, TOR-04-H6z1cmz
