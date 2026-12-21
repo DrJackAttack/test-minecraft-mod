@@ -6,6 +6,16 @@ raiding the Nether.
 
 **Version 0.1.0 (beta)** · Minecraft 26.4 · Fabric
 
+<figure>
+  <img src="docs/images/ruby-armor-meadow.jpg" alt="A player in a full set of ruby armor, holding a ruby sword, in a flower meadow">
+  <figcaption>A player in a full set of ruby armor, holding a ruby sword, in a flower meadow</figcaption>
+</figure>
+
+<figure>
+  <img src="docs/images/ruby-armor-cave.jpg" alt="A player in ruby armor on a wooden platform in a cave, in front of a lava fall">
+  <figcaption>A player in ruby armor on a wooden platform in a cave, in front of a lava fall</figcaption>
+</figure>
+
 ## Features
 
 - **Ruby ore and deepslate ruby ore**, deep underground in the Overworld
