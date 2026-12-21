@@ -34,6 +34,11 @@ R   R     R R R         R   R       R   R
 
 The helmet takes 5 rubies, the chestplate 8, the leggings 7, and the boots 4: 24 for the full set.
 
+<figure>
+  <img src="images/ruby-armor-cave.jpg" alt="A player in ruby armor on a wooden platform in a cave, in front of a lava fall">
+  <figcaption>A player in ruby armor on a wooden platform in a cave, in front of a lava fall</figcaption>
+</figure>
+
 | Item | Armor | Armor toughness | Knockback resistance |
 |---|---|---|---|
 | Ruby Helmet | 3 | 3 | 1 |

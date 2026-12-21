@@ -45,3 +45,4 @@ This project adheres to [Semantic Versioning](https://semver.org/).
   moves with them, works underwater, keeps monsters that need darkness from appearing, and is seen by other
   players. It changes no blocks and leaves nothing behind in the world.
 - An installation guide for players and server owners, and a player guide.
+- Two screenshots of the ruby armor, in the README and the player guide.
